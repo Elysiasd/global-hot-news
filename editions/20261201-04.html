@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="600">
+  <meta name="color-scheme" content="light dark">
+  <title>整点电讯 · 2026-12-01 04:00 版</title>
+  <style>
+    :root {
+      --bg: #F3EEE6;
+      --paper: #F8F5EF;
+      --paper-shade: #EBE6DC;
+      --ink: #1C1915;
+      --ink-soft: #5A544C;
+      --rule: #C9C2B6;
+      --rule-strong: #1C1915;
+      --accent: #9A3412;
+      --flash: #9A3412;
+      --flash-bg: #9A3412;
+      --flash-ink: #FFF8F0;
+      --heat: #9A3412;
+      --link: #9A3412;
+      --chip: transparent;
+      --shadow: none;
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      --bg: #1C1915;
+      --paper: #26211C;
+      --paper-shade: #161310;
+      --ink: #F3EEE6;
+      --ink-soft: #C4BDB2;
+      --rule: #4A433B;
+      --rule-strong: #F3EEE6;
+      --accent: #9A3412;
+      --flash: #9A3412;
+      --flash-bg: #9A3412;
+      --flash-ink: #FFF8F0;
+      --heat: #E86A3A;
+      --link: #E86A3A;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Palatino Linotype", Palatino, "Iowan Old Style", "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--link); }
+    a:hover { text-decoration: underline; }
+    button { font: inherit; color: inherit; }
+    .wrap { width: min(860px, calc(100% - 32px)); margin: 0 auto; }
+    .mono, .kicker, .edition, .meta-line, .stamp, .cat, .heat, .src, .tab, .sort, .theme-btn, .flash-label, .watch-btn, footer.site, .archive-link {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    }
+    header.mast {
+      padding: 28px 0 16px;
+      border-bottom: 3px solid var(--accent);
+      margin-bottom: 0;
+    }
+    .mast-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      letter-spacing: 0.28em;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: clamp(36px, 8vw, 58px);
+      line-height: 1;
+      letter-spacing: 0.18em;
+      margin: 0;
+    }
+    .edition {
+      margin-top: 10px;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+    .edition strong { font-weight: 700; }
+    .meta-line {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+    .meta-line strong { color: var(--ink); font-weight: 650; }
+    .countdown { font-variant-numeric: tabular-nums; }
+    .theme-btn, .archive-link {
+      border: 1px solid var(--rule);
+      background: transparent;
+      border-radius: 0;
+      padding: 7px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 12px;
+    }
+    .theme-btn:hover, .archive-link:hover { border-color: var(--accent); color: var(--link); }
+    .mast-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .flash {
+      background: var(--flash-bg);
+      color: var(--flash-ink);
+      padding: 14px 16px 12px;
+      margin: 16px 0 0;
+    }
+    .flash-label {
+      margin: 0 0 8px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      font-weight: 700;
+    }
+    .flash ol { margin: 0; padding: 0; list-style: none; }
+    .flash li + li { border-top: 1px solid rgba(255,255,255,0.22); margin-top: 8px; padding-top: 8px; }
+    .flash a { display: block; text-decoration: none; color: inherit; }
+    .flash .oh { font-size: 18px; line-height: 1.3; font-weight: 700; }
+    .flash .zh { font-size: 13px; opacity: 0.9; margin-top: 3px; }
+    .flash .bm { font-size: 11px; opacity: 0.8; margin-top: 4px; letter-spacing: 0.02em; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .tabs, .sorts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab, .sort {
+      border: 1px solid var(--rule);
+      background: transparent;
+      border-radius: 0;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .tab[aria-selected="true"], .sort[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--flash-ink);
+      border-color: var(--accent);
+    }
+    .tab[aria-selected="true"] .n { opacity: 0.9; }
+    .tab .n { margin-left: 4px; opacity: 0.75; }
+    .wire { padding: 0 0 36px; }
+    .dispatch {
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 0 13px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px 12px;
+      align-items: start;
+    }
+    .stamp {
+      font-size: 11px;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      padding-top: 4px;
+      white-space: nowrap;
+    }
+    .body { min-width: 0; }
+    .row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .cat {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+    .heat { font-size: 11px; color: var(--heat); letter-spacing: 0.05em; white-space: nowrap; }
+    .oh {
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 700;
+      margin: 0;
+    }
+    .oh a { text-decoration: none; color: var(--link); }
+    .oh a:hover { text-decoration: underline; }
+    .zh {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .sum { margin: 7px 0 0; font-size: 14.5px; }
+    .src { margin: 6px 0 0; font-size: 11px; color: var(--ink-soft); }
+    .watch-btn {
+      border: 1px solid var(--rule);
+      background: transparent;
+      width: 28px; height: 28px;
+      padding: 0;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 26px;
+      text-align: center;
+    }
+    .watch-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+    .empty-hint {
+      padding: 28px 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+    footer.site {
+      border-top: 1px solid var(--rule-strong);
+      padding: 16px 0 36px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    footer.site a { color: var(--link); }
+    .flag-breaking {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--flash-ink);
+      background: var(--accent);
+      padding: 1px 6px;
+      line-height: 1.4;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 24px); }
+      .dispatch { grid-template-columns: 1fr auto; }
+      .stamp { grid-column: 1 / -1; padding-top: 0; }
+      h1 { letter-spacing: 0.12em; }
+      .oh { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <div class="mast-top">
+        <div>
+          <p class="kicker">Hourly Wire · Asia/Shanghai · UTC+8</p>
+          <h1>整点电讯</h1>
+          <div class="edition"><strong id="edition-label"></strong> · <span id="edition-no"></span></div>
+        </div>
+        <div class="mast-actions">
+          <a class="archive-link" href="index.html">过往版本</a>
+          <a class="archive-link" href="../global-hot-news.html">最新一版</a>
+          <button class="theme-btn" id="refresh-now" type="button" onclick="location.reload()">手动刷新</button>
+          <button class="theme-btn" id="theme-toggle" type="button">切换深色模式</button>
+        </div>
+      </div>
+      <div class="meta-line">
+        <span>最后更新 <strong id="updated-label"></strong></span>
+        <span class="countdown">下次自动刷新 <strong id="countdown">10:00</strong></span>
+      </div>
+    </header>
+
+    <section class="flash" id="flash" hidden>
+      <p class="flash-label">FLASH · 重大突发</p>
+      <ol id="flash-list"></ol>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" id="tabs" role="tablist" aria-label="新闻分类"></div>
+      <div class="sorts" aria-label="排序">
+        <button class="sort" type="button" data-sort="heat" aria-pressed="true">按热度</button>
+        <button class="sort" type="button" data-sort="time" aria-pressed="false">按时间</button>
+      </div>
+    </div>
+
+    <section class="wire" id="wire" aria-live="polite"></section>
+    <footer class="site">每小时重排一版，标题保留原文并链接出处。中文标题与摘要为编译。热度为编辑主观评估（1–5）。「我的关注」自动收录 OpenAI 与英雄联盟相关新闻，也可点击星标另行加入（仅保存在本机浏览器）。页面每 10 分钟自动刷新，也可点「手动刷新」。查看<a href="index.html">过往版本</a>。</footer>
+  </div>
+
+  <script id="news-data" type="application/json">
+{
+  "updated": "2026-12-01 04:00 UTC+8",
+  "updated_iso": "2026-12-01T04:00:00+08:00",
+  "timezone": "UTC+8",
+  "refresh_seconds": 600,
+  "stories": [
+    {
+      "id": "openai-people-remain-in-control-essay",
+      "headline": "OpenAI官网发表奥尔特曼与布罗克曼联署文章：提出超级智能相对人类的能力上限，宁可不建也不能让渡人类控制权",
+      "headline_original": "People must remain in control of the future",
+      "headline_original_verified": true,
+      "lang": "en",
+      "summary": "OpenAI官网11月30日刊发由山姆·奥尔特曼、格雷格·布罗克曼及OpenAI联署的文章《People must remain in control of the future》。文中提出核心主张：人工智能应最大化增强人类权能，并确保人始终掌握未来。面向超级智能，文章建议两项原则：一是对超级智能相对人类有多“聪明”设定可随安全与对齐技术信心提升而调整的上限；二是跨越连续能力门槛前必须证明已有足够保障。文章认为，目前可用“困惑度”（perplexity，其对模型智商的最接近近似）再辅以其他评估，作为基于能力门槛的共同标准，且越过第一道门槛的条件应聚焦可监测性。文中还提到，该公司9月曾暂停对最强模型的训练与评估以开展安全工作，并已公布困惑度进展。文章写道，宁愿永不建成超级智能，也不以放弃人类对自身未来控制权的方式去建造它。",
+      "source": "OpenAI官网",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "published": "2026-11-30 UTC+8（官网标注日期，具体时刻未注明）",
+      "published_iso": "2026-11-30T20:00:00+08:00",
+      "time_precision": "day",
+      "heat": 4,
+      "breaking": false,
+      "category": "理工科",
+      "focus": "OpenAI"
+    },
+    {
+      "id": "kim-jongun-state-visit-china-announced",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "김정은 전용열차, 중국 진입한 듯…오후 베이징 도착 전망",
+      "headline_original_verified": true,
+      "headline": "【更新】韩联社援引日媒：金正恩专列似于凌晨经新义州—丹东大桥进入中国，预计下午抵北京；中朝官方尚未证实抵达",
+      "lang": "ko",
+      "summary": "韩联社12月1日综合报道，援引日本富士新闻网（FNN）对当地警卫人员等的采访称，载有金正恩的专列“似乎”已于当天0时左右（韩国时间约1时）经朝鲜新义州与中国丹东之间的桥梁进入中国，桥周边一度戒严后又解除。报道同时写明，朝鲜和中国尚未公布具体访问日程和地点；国宾访问的首脑会谈一般分析可能在北京举行，并预计当天下午抵达。中国外交部此前表示，访问期间习近平将举行欢迎仪式、首脑会谈和欢迎宴会。韩联社强调这是“推定/看起来已经过境”，本版不以官方证实的抵达来写。中联部此前已宣布金正恩应习近平邀请对中国进行国事访问。",
+      "source": "韩联社（援引日本富士新闻网FNN）",
+      "url": "https://www.yna.co.kr/view/AKR20261201002851083",
+      "published": "2026-12-01 02:39 UTC+8（韩联社综合稿标注3:39，按韩国时间折算）",
+      "published_iso": "2026-12-01T02:39:00+08:00",
+      "time_precision": "minute",
+      "heat": 5,
+      "breaking": false
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "hour",
+      "breaking": false,
+      "id": "chess-wcc-sindarov-leads-gukesh",
+      "category": "其他",
+      "lang": "en",
+      "heat": 4,
+      "headline_original": "Sindarov wins game 6 — Gukesh 2 points, Sindarov 4 points",
+      "headline": "【更新】国际象棋世界冠军赛第六局：辛达罗夫执黑获胜，总比分4:2领先古克什；12月1日休息，第七局2日再战",
+      "summary": "世界棋联世界冠军赛官方观赛页显示，第六局（11月30日14时开赛，古克什执白）结果为0–1，挑战者、乌兹别克斯坦的辛达罗夫执黑取胜，总比分改写为辛达罗夫4分、卫冕冠军古克什2分。前四局均为和棋，第五、第六局由辛达罗夫连胜。赛程标明12月1日为休息日，第七局定于12月2日14时（日内瓦时间）进行，仍为14局先到7.5分者胜。Chess.com快讯与此比分一致。",
+      "source": "World Chess（世界棋联世界冠军赛官方观赛页）；另见Chess.com",
+      "url": "https://worldchess.com/watch/fide-world-chess-championship-2026",
+      "published": "2026-12-01 03:00 UTC+8前后（官方页已改为第六局0–1、比分4:2）",
+      "published_iso": "2026-12-01T03:00:00+08:00"
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": true,
+      "focus": null,
+      "id": "spain-snap-election-eve",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 5,
+      "headline_original": "Spain’s Pedro Sánchez resigns as PSOE leader after election defeat",
+      "headline": "【更新】大选失利次日，桑切斯宣布辞去西班牙工人社会党总书记，并放弃议员席位和社会党国际主席职务",
+      "summary": "《国家报》英文版报道，看守政府首相桑切斯30日在工社党执委会会议上宣布辞去党总书记，称“我们留下了一个更好的西班牙”，同时辞去社会党国际主席、不接受马德里选区议员席位。工社党在29日大选中获116席（28.87%），比2023年少5席；人民党132席，与Vox合计已过半。党内将由临时管理委员会领导至2027年5月地方选举后召开特别党代会。",
+      "source": "《国家报》英文版（EL PAÍS English）；另见RTVE、美联社、Politico",
+      "url": "https://english.elpais.com/spain/2026-11-30/spains-pedro-sanchez-resigns-as-psoe-leader-after-election-defeat.html",
+      "published_iso": "2026-11-30T18:49:00+08:00",
+      "published": "2026-11-30 18:49 UTC+8（页面标注11:49 CET）"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "sweden-kristersson-second-term",
+      "category": "社会政治",
+      "lang": "sv",
+      "heat": 4,
+      "headline_original": "Ulf Kristersson (M) godkändes som statsminister",
+      "headline": "【更新】瑞典议会正式通过克里斯特松出任首相：赞成127票、反对158票、弃权63票，未达否决所需的175张反对票",
+      "summary": "瑞典议会官网通报，议会于11月30日通过议长提名，批准温和党的乌尔夫·克里斯特松出任首相。官方计票为：赞成127票、反对158票、弃权63票、缺席1人。按照瑞典规则，须有至少175名议员（超过半数）投票反对议长提名才会被否决，否则即为通过。各党投票中，温和党70票、基督教民主党22票、自由党19票全部赞成；社会民主党99票、左翼党30票、绿党22票全部反对；瑞典民主党61票弃权、1人缺席；中间党16票赞成、7票反对、2票弃权。提名通过后，首相将尽快向议会通报内阁成员，并在国王主持的枢密会议后正式就职。此前克里斯特松领导看守政府。",
+      "source": "瑞典议会官网",
+      "url": "https://www.riksdagen.se/sv/aktuellt/aktuelltnotiser/2026/nov/30/ulf-kristersson-m-godkandes-som-statsminister_cmsf4457cab-d100-459b-a560-e21975e5b7e2sv/",
+      "published": "2026-11-30 21:20 UTC+8（官网标注当地14:20发布）",
+      "published_iso": "2026-11-30T21:20:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": true,
+      "id": "mexico-chiapas-m68-quake",
+      "category": "其他",
+      "lang": "es",
+      "heat": 4,
+      "headline_original": "Un sismo de magnitud 6,8 sacude el sur de México",
+      "headline": "墨西哥南部恰帕斯州发生6.8级地震，墨西哥城地震警报拉响；总统辛鲍姆称暂无破坏报告",
+      "summary": "CNN西语版报道，墨西哥国家地震局称地震发生于当地时间30日7:36（北京时间21:36），震中位于恰帕斯州托纳拉西南30公里、深约80公里；美国地质调查局同测得6.8级。恰帕斯州长称初步报告“似乎无损失”，总统辛鲍姆表示墨西哥城和恰帕斯暂无影响，其他州仍在评估。",
+      "source": "CNN西班牙语；另见Infobae、美国地质调查局（USGS）、新华社",
+      "url": "https://cnnespanol.cnn.com/2026/11/30/mexico/sismo-chiapas-tonala-orix",
+      "published": "2026-11-30 21:50 UTC+8（地震发生于21:36 UTC+8）",
+      "published_iso": "2026-11-30T21:50:00+08:00"
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "focus": null,
+      "id": "irgc-three-tankers-mines-hormuz",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 4,
+      "headline_original": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims",
+      "headline": "【伊方称】伊朗革命卫队称三艘油轮在霍尔木兹海峡触雷爆炸起火，第三艘在加纳姆岛附近被弃；独立来源尚未证实",
+      "summary": "CNBC与半岛电视台报道，伊朗革命卫队经塔斯尼姆、伊通社发表声明称，29日共有三艘油轮在霍尔木兹海峡触雷，第三艘在加纳姆岛外约2公里处爆炸起火后被弃，并指责船只听信美军中央司令部“误导性保证”走“非授权”南部航线。美军中央司令部此前称主要航道仍无水雷。联合海事信息中心称3月以来中东已记录203起海上安全事件。伊方说法尚未获独立核实。",
+      "source": "CNBC；另见半岛电视台英文网",
+      "url": "https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html",
+      "published": "2026-11-30 10:18 UTC+8（页面标注美东29日21:18发布，其后更新）",
+      "published_iso": "2026-11-30T10:18:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "ukraine-energy-six-oblasts-zaporizhzhia-kab",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "Russia attacks energy facilities in six Ukrainian oblasts, targeting high-voltage substations",
+      "headline": "俄军夜袭乌克兰6州能源设施、瞄准高压变电站；扎波罗热遭10枚制导航弹袭击，19人受伤含5名儿童",
+      "summary": "《新声》（NV）报道，乌克兰总理科列茨基30日称，俄军夜间袭击第聂伯罗彼得罗夫斯克、日托米尔、基洛沃格勒、尼古拉耶夫、罗夫诺和苏梅6州能源设施，影响波及12个州。乌克兰国家警察通报，过去一天俄军向扎波罗热市投下10枚制导航弹，其中6枚落在居民区，19人受伤、包括5名儿童；扎波罗热州另有1人遇难。",
+      "source": "《新声》英文版（The New Voice of Ukraine）；乌克兰国家警察；另见《基辅独立报》、美联社",
+      "url": "https://english.nv.ua/russian-war/russia-attacks-energy-facilities-in-six-ukrainian-oblasts-50663764.html",
+      "published": "2026-11-30 20:09 UTC+8（页面标注14:09 基辅时间）",
+      "published_iso": "2026-11-30T20:09:00+08:00"
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "focus": null,
+      "id": "wall-street-midday-nov30",
+      "category": "其他",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "US midday shares higher as tech rallies",
+      "headline": "美股网络星期一午间高走：纳指涨约1.09%，道指涨约0.25%；04:00版截稿时美东仍未收盘（约北京时间5:00收盘）",
+      "summary": "意大利证券交易所转载的《24小时太阳报》Radiocor电讯称，截至11月30日16:17 GMT（北京时间12月1日0:17，美东约11:17），道琼斯工业平均指数涨126.78点（0.25%）报50901.72点，标普500指数涨43.39点（0.59%）报7340.88点，纳斯达克综合指数涨262.43点（1.09%）报24391.93点；存储和半导体股领涨。电讯称主要股指仍可能录得较大月度跌幅。这是午间行情，并非收盘价。美国股市当日收盘约为北京时间12月1日5:00。本版截稿约4:57时，美联社等仍在报道尾盘、未见写明“收盘”的正式点数，故继续使用已打开的午间数字，不以第三方行情站的“Close”标签作为收盘价。",
+      "source": "《24小时太阳报》Radiocor（意大利证券交易所转载）",
+      "url": "https://www.borsaitaliana.it/borsa/notizie/radiocor/finance/dettaglio/us-midday-shares-higher-as-tech-rallies-nRC_30112026_1723_515113031.html?lang=en",
+      "published": "2026-12-01 00:23 UTC+8（电讯标注30日17:23:12）",
+      "published_iso": "2026-12-01T00:23:00+08:00"
+    },
+    {
+      "id": "duterte-icc-trial-opens-nov30",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Duterte rejects crimes against humanity charges at landmark ICC trial",
+      "headline_original_verified": true,
+      "headline": "【更新】杜特尔特ICC审判开庭：81岁前总统当庭对三项危害人类罪指控全部表示“无罪”",
+      "lang": "en",
+      "summary": "法新社报道（CNA刊发），菲律宾前总统杜特尔特危害人类罪审判30日在海牙国际刑事法院开庭，他起身用英语对审判长科纳说“我对全部三项指控不认罪”，成为首位在ICC受审的亚洲前领导人。他被控在任达沃市长及总统期间“禁毒战争”中共谋实施谋杀，检方选取84起涉嫌谋杀案例说明其“广泛和系统性攻击”；庭外数十名支持者高呼“带他回家”。",
+      "source": "法新社（CNA刊发）；另见德国之声",
+      "url": "https://www.channelnewsasia.com/asia/rodrigo-duterte-pleads-not-guilty-icc-trial-6592476",
+      "published": "2026-11-30 17:52 UTC+8（CNA；德国之声16:47首发快讯）",
+      "published_iso": "2026-11-30T17:52:00+08:00",
+      "time_precision": "minute",
+      "heat": 5,
+      "breaking": false
+    },
+    {
+      "id": "houthis-threaten-saudi-red-sea-ports-ras-isa",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Houthis say they targeted Saudi gas facilities and port of Jeddah",
+      "headline_original_verified": true,
+      "headline": "【更新】胡塞武装称袭击沙特吉达港和东部天然气设施，沙特方面尚未确认；联军称打击拉斯伊萨并拦截三枚巡航导弹",
+      "lang": "en",
+      "summary": "BBC报道，也门胡塞武装称已袭击沙特吉达港、东部省天然气设施及其他目标，作为对沙特行动的回应；报道称沙特方面尚未确认这些袭击，目前也不清楚是否造成破坏。沙特领导的联军则表示，已打击也门拉斯伊萨港的五个目标，以及另外19个与胡塞导弹和无人机发射相关的目标，并称拦截了三枚胡塞发射的巡航导弹。胡塞军事发言人叶海亚·萨雷在X上把行动称为对沙特“侵略”的回应；联军发言人图尔基·马利基则称这是对胡塞试图袭击平民和民用基础设施的回应。",
+      "source": "BBC News",
+      "url": "https://www.bbc.com/news/articles/cmx2rd4glgy0o",
+      "published": "2026-11-30 05:30 UTC+8前后（BBC标注约1小时前）",
+      "published_iso": "2026-11-30T05:30:00+08:00",
+      "time_precision": "hour",
+      "heat": 5,
+      "breaking": true
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "shenzhou23-return-foreign-astronaut-dongfeng",
+      "category": "理工科",
+      "lang": "zh-Hans",
+      "heat": 5,
+      "headline_original": "神舟二十三号载人飞船返回舱成功着陆",
+      "headline": "【更新】神舟二十三号返回舱在东风着陆场成功着陆，张志远、黎家盈与巴基斯坦航天员身体状态良好",
+      "summary": "中国载人航天工程网通报，北京时间11月30日5时21分，神舟二十三号载人飞船返回舱在东风着陆场成功着陆。现场医监医保人员确认航天员张志远、黎家盈、穆罕默德·齐尚·阿里身体状态良好，任务取得圆满成功，首次中外航天员联合飞行顺利完成。4时30分北京航天飞行控制中心发出返回指令。神舟二十三号于2026年5月24日从酒泉发射，张志远、黎家盈在轨驻留189天；巴基斯坦载荷专家齐尚·阿里在轨驻留5天。新华社亦于5时22分、5时45分先后快讯证实着陆及航天员身体状态良好。",
+      "source": "中国载人航天工程网；另见新华社",
+      "url": "https://www.cmse.gov.cn/xwzx/202611/t20261130_57959.html",
+      "published": "2026-11-30 05:21 UTC+8",
+      "published_iso": "2026-11-30T05:21:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "anthropic-14-day-wait-rsi",
+      "category": "理工科",
+      "lang": "en",
+      "heat": 4,
+      "headline_original": "Anthropic to adopt waiting period before using frontier AI to improve future AI models",
+      "headline": "Anthropic宣布：每个前沿模型训练完成后14天内不用于开发下一代模型，为AI递归自我改进设“限速”",
+      "summary": "CNA转引路透报道，Anthropic首席执行官阿莫迪30日发文称，每个推进前沿的模型训练完成后的头14天，公司不会将其用于旨在推进后续模型开发的研究，以此作为对AI“完全递归自我改进”的“限速”措施，是公司安全开发AI举措的一部分。",
+      "source": "CNA（转引路透社）",
+      "url": "https://www.channelnewsasia.com/business/anthropic-adopt-waiting-period-using-frontier-ai-improve-future-ai-models-6593136",
+      "published": "2026-11-30 21:57 UTC+8",
+      "published_iso": "2026-11-30T21:57:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "sarkozy-appeal-libya-conspiracy-upheld",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 4,
+      "headline_original": "French court rejects Sarkozy’s appeal in Libya financing case",
+      "headline": "法国上诉法院维持萨科齐“犯罪共谋”罪名：认定其在寻求利比亚竞选资金一案中起“决定性作用”，暂不立即收监",
+      "summary": "半岛电视台报道，巴黎上诉法院30日确认前总统萨科齐为2007年竞选寻求卡扎菲资金的犯罪共谋罪成立，称其起“决定性作用”；法院还需审理腐败等其他指控并确定刑期，最高可达10年。主审法官排除立即收监，但萨科齐日后仍可能再度入狱。萨科齐一审获刑5年、曾服刑20天，一直否认指控。",
+      "source": "半岛电视台英文网（Al Jazeera）；另见法国24台、《南华早报》",
+      "url": "https://www.aljazeera.com/news/2026/11/30/french-court-rejects-sarkozys-appeal-in-libya-financing-case",
+      "published": "2026-11-30 21:32 UTC+8（页面datePublished 13:32 UTC）",
+      "published_iso": "2026-11-30T21:32:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": true,
+      "id": "ghana-bank-withdrawal-limits-cyberattack",
+      "category": "理工科",
+      "lang": "en",
+      "heat": 4,
+      "headline_original": "Ghana limits bank withdrawals over cyber-attack targeting financial system",
+      "headline": "加纳央行因针对金融系统的网络攻击临时限制银行及移动钱包取款，当局认为系多个AI智能体协同的“智能体群”攻击",
+      "summary": "BBC非洲报道，加纳金融服务机构周末遭网络攻击、数字支付连日中断后，加纳银行临时限制客户在银行和移动钱包的取款额度，要求银行延长营业时间并立即部署智能反欺诈监控。央行称客户资金未被篡改；加纳网络安全局称正与央行评估、控制事态。BBC称当局认为事件由涉及多个人工智能体的“智能体群”（agent swarm）攻击造成。",
+      "source": "BBC News（BBC非洲，阿克拉）",
+      "url": "https://www.bbc.co.uk/news/articles/ckj05e7gzq6go",
+      "published": "2026-11-30 20:45 UTC+8（页面datePublished 12:45 UTC）",
+      "published_iso": "2026-11-30T20:45:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "iraq-weighs-suspending-opec-membership",
+      "category": "其他",
+      "lang": "en",
+      "heat": 4,
+      "headline_original": "Iraq considers suspending OPEC membership amid capacity clash: Reuters",
+      "headline": "【消息人士称】路透独家：伊拉克考虑暂停OPEC成员资格甚至退出，起因是与沙特在产能评估上发生冲突",
+      "summary": "CNBC转引路透报道，三名知情人士30日称，伊拉克在产能评估问题上与OPEC实际领导者沙特发生冲突后，正考虑暂停成员资格或直接退出，一名伊拉克能源高级官员称倾向于暂停。该评估将决定明年产量水平，伊拉克在29日部长级会议上卡住了评估，OPEC+未能就2027年产量政策达成一致。沙特政府和OPEC秘书处暂未回应，伊拉克尚未官宣。",
+      "source": "CNBC（转引路透独家）；另见《环球邮报》、《韩国时报》转载路透",
+      "url": "https://www.cnbc.com/2026/11/30/iraq-reportedly-considers-suspending-opec-membership-amid-capacity-clash.html",
+      "published": "2026-11-30 20:17 UTC+8（页面标注7:17 AM EST）",
+      "published_iso": "2026-11-30T20:17:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "china-legged-robot-export-controls",
+      "category": "理工科",
+      "lang": "zh-Hans",
+      "heat": 4,
+      "headline_original": "两部门：对部分腿式机器人相关物项实施出口管制",
+      "headline": "商务部、海关总署宣布对部分腿式机器人相关物项实施出口管制，12月29日起实施",
+      "summary": "中新网援引商务部网站消息，商务部与海关总署30日发布公告，经国务院批准对部分足式、轮足等“腿式机器人”及相关物项实施出口管制，标准包括额定负载下总重≥80公斤、可在≥55℃或≤-30℃稳定工作、具备电台或卫星通讯能力、最高速度≥20公里/小时等。商务部发言人称相关物项可用于侦察、排爆等军事领域，措施将于12月29日起正式实施，对符合规定的出口许可申请将予以批准。",
+      "source": "中国新闻网（援引商务部网站）；另见路透",
+      "url": "https://www.chinanews.com.cn/gn/2026/11-30/10740242.shtml",
+      "published": "2026-11-30 20:07 UTC+8",
+      "published_iso": "2026-11-30T20:07:00+08:00"
+    },
+    {
+      "id": "korea-judges-vote-statement-cho-impeachment",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "[1보] 법관대표들 \"재판독립 흔드는 부당한 탄핵 등 정치적 시도 반대\"",
+      "headline_original_verified": true,
+      "headline": "【更新】韩国全国法官代表会议历时9个半小时后发表共同立场：反对动摇审判独立的“不当弹劾等政治企图”",
+      "lang": "en",
+      "summary": "韩联社报道，韩国全国法官代表会议30日在京畿道高阳市司法研修院召开，此前109名与会法官中94人赞成就执政党推动弹劾大法院院长曹喜大一事表态；会议持续约9个半小时后发表共同立场，表示“反对动摇审判独立的不当弹劾等政治企图”，并对“弹劾制度被用作威胁三权分立和法治的工具”表示担忧，称将履行公正行使司法权、保护国民基本权利的职责。",
+      "source": "韩联社（연합뉴스）",
+      "url": "https://www.yna.co.kr/view/AKR20261130169100004",
+      "published": "2026-11-30 18:37 UTC+8（韩联社标注19:37 KST）",
+      "published_iso": "2026-11-30T18:37:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "modi-delimitation-bill-revived",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Modi revives bill to dramatically redraw India's political map",
+      "headline_original_verified": true,
+      "headline": "莫迪政府重新提交选区重划法案：拟将印度人民院议席增加50%，并加快为女性保留三分之一议席",
+      "lang": "en",
+      "summary": "BBC报道，印度法律部长梅格瓦尔30日在反对党议员抗议声中提交修订后的“选区重划”法案，议会同时开启为期三天的特别会议进行表决。该法案首个版本今年4月遭否决，修订版试图回应南方各邦担心政治影响力被人口更多的北方各邦削弱的疑虑；部分反对党指政府借重划选区谋利，政府否认。",
+      "source": "BBC News",
+      "url": "https://www.bbc.com/news/articles/c3y0xk5488v9o",
+      "published": "2026-11-30 18:07 UTC+8",
+      "published_iso": "2026-11-30T18:07:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "singapore-wong-contest-us-tariff-20pct",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Singapore to vigorously contest US tariff hike, PM Wong rejects Washington's claims as 'misguided and wrong'",
+      "headline_original_verified": true,
+      "headline": "美国拟将新加坡商品关税最高提至20%，黄循财称将“据理力争”，斥“产能过剩”指控“错误且站不住脚”",
+      "lang": "en",
+      "summary": "CNA报道，新加坡总理兼财长黄循财30日发布视频讲话，称美方最新加税提议“令人失望且毫无道理”，两国自由贸易协定生效二十多年、关税本应为零；美方以“产能过剩”为由，继“解放日”10%关税被美国最高法院裁定违法后改以强迫劳动为由提至12.5%，如今拟再提至最高20%。他说“理由一直在变，但关税墙越筑越高”，承诺协助企业和工人适应、深化与他国经济伙伴关系并分散市场。",
+      "source": "亚洲新闻台（CNA）",
+      "url": "https://www.channelnewsasia.com/singapore/us-tariffs-singapore-rejects-claims-lawrence-wong-6592371",
+      "published": "2026-11-30 17:30 UTC+8（CNA）",
+      "published_iso": "2026-11-30T17:30:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "openai-apple-countersuit-suppliers",
+      "category": "理工科",
+      "focus": "OpenAI",
+      "headline_original": "OpenAI says Apple pressured suppliers to shun its devices",
+      "headline_original_verified": true,
+      "headline": "OpenAI对苹果提起反诉：指控苹果施压供应商排斥OpenAI硬件项目、以雇佣限制阻挠工程师跳槽",
+      "lang": "en",
+      "summary": "彭博社报道（马来西亚《星报》刊发），OpenAI于11月27日在加州圣何塞联邦法院对苹果提出反诉，称苹果针对OpenAI进军硬件市场“非法施压供应商不与OpenAI合作”，并要求供应商报告OpenAI项目及有苹果经历员工的姓名、地点；一家表面处理供应商因此把OpenAI订单移到夜班生产。反诉还指控苹果窃取OpenAI商业机密。苹果称反诉意在转移视线，强调OpenAI此前已被要求停止使用苹果机密信息。苹果今年7月起诉OpenAI及其硬件负责人Tang Tan窃取商业机密。",
+      "source": "彭博社（马来西亚《星报》刊发）",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/11/30/openai-says-apple-pressured-suppliers-to-shun-its-devices",
+      "published": "2026-11-30 17:00 UTC+8（《星报》标注5:00 PM MYT）",
+      "published_iso": "2026-11-30T17:00:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "nip-hoya-guwon-depart",
+      "category": "游戏",
+      "focus": "英雄联盟",
+      "headline_original": "退出联赛还是重新组建？NIP第三赛段首发五人全部离队",
+      "headline_original_verified": true,
+      "headline": "深圳NIP官方连续发布人员变动公告：英雄联盟分部第三赛段首发五人全部离队",
+      "lang": "zh-Hans",
+      "summary": "直播吧11月30日报道，深圳NIP电子竞技俱乐部当天连续发布人员变动公告，英雄联盟分部第三赛段首发五人全部离队。该报道未在同一页面列出全部队员姓名及去向，也未在此文中发布教练变动。",
+      "source": "直播吧",
+      "url": "https://news.zhibo8.com/game/2026-11-30/6b0d2fd624a77native.htm",
+      "published": "2026-11-30 16:14 UTC+8",
+      "published_iso": "2026-11-30T16:14:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "openai-india-court-overseas-training",
+      "category": "理工科",
+      "focus": "OpenAI",
+      "headline_original": "OpenAI asks Indian court to rule copyright law cannot cover overseas AI training",
+      "headline_original_verified": true,
+      "headline": "OpenAI请求印度德里高等法院裁定：在海外服务器上进行的AI训练不受印度版权法管辖",
+      "lang": "en",
+      "summary": "路透社报道，OpenAI于11月21日向德里高等法院提交上诉，挑战7月一项裁决中的部分认定：当时法官认为OpenAI用印度新闻社ANI内容训练ChatGPT受“研究用途合理使用”豁免保护，但因内容是从印度境内获取，印度版权法适用。OpenAI称训练“完全发生在印度境外”；ANI则称训练始于从其印度网站抓取内容。上诉定于12月5日审理，结果可能影响各国出版商能否在AI使用地起诉。",
+      "source": "路透社（经CNA）",
+      "url": "https://www.channelnewsasia.com/business/openai-asks-indian-court-rule-copyright-law-cannot-cover-overseas-ai-training-6592361",
+      "published": "2026-11-30 16:41 UTC+8（路透社标注03:41 EST；CNA 16:43转载）",
+      "published_iso": "2026-11-30T16:41:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "satna-dumper-bus-26-killed",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "26 killed, 12 injured as dumper overturns onto bus after collision in MP's Satna",
+      "headline_original_verified": true,
+      "headline": "印度中央邦萨特纳县一辆满载砂石的自卸卡车与客车相撞后翻压在客车上，26人死亡、12人受伤",
+      "lang": "en",
+      "summary": "《印度教徒报》援引PTI报道，事故于当地30日上午约10时30分发生在39号国道卡奇纳尔路口附近，距萨特纳县城约30公里；县长萨蒂什·库马尔称遇难者均为客车乘客，伤者已送往医院，救援人员动用挖掘机解救被困者。《印度斯坦时报》称客车载有约40人，事故原因仍在调查。",
+      "source": "《印度教徒报》（援引PTI）；另见《印度斯坦时报》",
+      "url": "https://www.thehindu.com/news/national/madhya-pradesh/many-killed-several-injured-as-dumper-overturns-onto-bus-after-collision-in-mps-satna/article71760284.ece",
+      "published": "2026-11-30 16:14 UTC+8（页面标注13:44 IST）",
+      "published_iso": "2026-11-30T16:14:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "han-duck-soo-3yrs-dereliction",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "(LEAD) Ex-PM Han sentenced to 3 yrs in prison in dereliction of duty case",
+      "headline_original_verified": true,
+      "headline": "韩国前总理韩德洙因代总统期间拒绝任命宪法法院法官，以渎职罪一审被判3年；前秘书室长郑镇硕等获刑2年",
+      "lang": "en",
+      "summary": "韩联社报道，首尔中央地方法院30日认定韩德洙在代行总统职务期间为阻碍弹劾审理而不任命国会推荐的3名宪法法院法官，渎职罪成立，判处有期徒刑3年；前总统秘书室长郑镇硕、前民政首席金柱贤各被判2年，滥用职权部分指控部分无罪。韩德洙此前因参与尹锡悦戒严案被判15年，本月大法院部分撤销该判决。",
+      "source": "韩联社",
+      "url": "https://en.yna.co.kr/view/AEN20261130008452315",
+      "published": "2026-11-30 15:35 UTC+8（韩联社标注16:35 KST；首发快讯约14:34）",
+      "published_iso": "2026-11-30T15:35:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "kospi-jumps-above-5000-stabilization-fund",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "외국인 '3개월여만 최대' 2.8조 순매수…삼전닉스, 7∼11% 급등(종합)",
+      "headline_original_verified": true,
+      "headline": "【更新】韩国KOSPI收涨6.21%报5221.17点，4个交易日来重回5000点；外资净买入2.88万亿韩元创3个多月新高，SK海力士涨11.44%",
+      "lang": "ko",
+      "summary": "韩联社报道，30日KOSPI受股市稳定基金预期推动大涨305.49点（6.21%），收于5221.17点，4个交易日来重回5000点上方，盘中曾触发买入方向“sidecar”。外资当日净买入2.8791万亿韩元，为8月14日以来最大；三星电子收涨7.04%至19.17万韩元，SK海力士收涨11.44%至123.7万韩元。金融委员长李亿源当天主持紧急市场稳定会议，提出扩大股市稳定基金等措施。",
+      "source": "韩联社",
+      "url": "https://www.yna.co.kr/view/AKR20261130033251008",
+      "published": "2026-11-30 14:57 UTC+8（韩联社标注15:57 KST）",
+      "published_iso": "2026-11-30T14:57:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "myanmar-pyin-oo-lwin-vehicle-plunge-22-dead",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Bus carrying students and school staff crashes in Myanmar ravine, killing 24 people",
+      "headline_original_verified": true,
+      "headline": "【更新】缅甸载有师生的巴士在彬乌伦坠入山谷，死亡人数升至24人、14人受伤（7人危重）",
+      "lang": "en",
+      "summary": "美联社与法新社报道，一辆载有曼德勒一所私立学校19名高中生及教师、职员共38人的巴士，29日19时50分左右（当地时间）从彬乌伦返回曼德勒途中在山路弯道冲出路面坠入山谷。曼德勒消防部门称至少24人死亡、14人受伤，缅甸救援组织称伤者中7人伤势危重。学校称师生当时前往彬乌伦参加佛教活动。",
+      "source": "美联社；法新社（经韩国News1转引）",
+      "url": "https://apnews.com/article/myanmar-bus-crash-0d2dd80892b9ab7737399fc9092134e4",
+      "published": "2026-11-30 14:52 UTC+8（美联社更新于29日23:52 MST）",
+      "published_iso": "2026-11-30T14:52:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "jensen-huang-congress-closed-hearing",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "Three questions facing Nvidia's Jensen Huang as he appears before Congress",
+      "headline_original_verified": true,
+      "headline": "BBC：复职英伟达CEO的黄仁勋将于周二（美国时间）闭门出席国会，议员关注其与涉嫌中国间谍者关系及芯片转运风险",
+      "lang": "en",
+      "summary": "BBC报道，黄仁勋在“蒙羞辞职”11天后重新执掌英伟达，周二将就一系列撼动市场、引发国家安全担忧的事件接受美国国会闭门质询。议员关注重点包括他与新加坡公司Megaspeed前负责人Alice Huang（被指为中国间谍，中方否认）的关系，以及作为英伟达在东南亚最大客户的Megaspeed是否可能将先进芯片转运至中国、规避出口管制。",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c6174w90yr4eo",
+      "published": "2026-11-30 14:02 UTC+8（BBC标注06:02 UTC，17:52更新）",
+      "published_iso": "2026-11-30T14:02:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "aleutian-rat-islands-m74-tsunami-cancelled",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "UPDATED: Tsunami Advisory cancelled",
+      "headline_original_verified": true,
+      "headline": "美国阿拉斯加阿留申群岛拉特群岛附近发生7.4级浅源地震，一度发布海啸警报后降为海啸注意报，现已全部解除",
+      "lang": "en",
+      "summary": "据美国国家海啸预警中心（NTWC）与阿拉斯加KTUU电视台，北京时间30日11时08分（阿拉斯加时间29日18:08）拉特群岛（布尔迪尔岛东南约65英里）发生初步测定7.4级地震，中国地震台网测定震源深度10公里。NTWC先对萨马尔加海峡以西至阿图岛及普里比洛夫群岛发布海啸警报，后降为注意报，并于北京时间13时宣布解除，称未观测到海啸、未记录到破坏性海啸，美国西海岸、加拿大不列颠哥伦比亚省和阿拉斯加均无海啸危险；太平洋海啸预警中心亦称威胁已过去。NHK报道日本沿岸或有轻微潮位变化，无需担心受灾。目前暂无伤亡或损失报告。",
+      "source": "Alaska's News Source（KTUU）；美国国家海啸预警中心（NTWC）/太平洋海啸预警中心；新华社/中国地震台网",
+      "url": "https://www.alaskasnewssource.com/2026/11/30/74-magnitude-earthquake-triggers-tsunami-warning/",
+      "published": "2026-11-30 13:00 UTC+8（NTWC解除注意报时间；地震发生于11:08 UTC+8）",
+      "published_iso": "2026-11-30T13:00:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "gigabyte-nvidia-servers-malaysia-customer",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "Taiwan's Gigabyte traces banned Nvidia chips reportedly in China to Malaysian customer",
+      "headline_original_verified": true,
+      "headline": "技嘉科技：据报出现在上海的含禁运英伟达芯片AI服务器，序列号追溯为2025年底出货给一家马来西亚客户；技嘉股价跌近6%",
+      "lang": "en",
+      "summary": "路透社报道（CNA转载），技嘉发言人刘伟豪30日在记者会上称，已根据序列号查明《彭博》上周五报道的、安装在上海一处数据中心的一套含72颗英伟达Blackwell芯片的系统，是2025年底出货给一家马来西亚客户；技嘉称设备不应出现在上海、并不清楚如何流入，若发现客户违约将立即停止对其出货，但未透露客户名称。受此影响技嘉股价30日早盘跌近6%，而台股大盘涨约2.5%。该事件正值美方加强审查受限芯片转运至中国之际。",
+      "source": "路透社（经亚洲新闻台CNA转载）；另见MSN转载路透稿",
+      "url": "https://www.channelnewsasia.com/east-asia/taiwan-gigabyte-nvidia-chips-china-malaysian-customer-6591546",
+      "published": "2026-11-30 12:58 UTC+8",
+      "published_iso": "2026-11-30T12:58:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "centcom-destroys-irgc-sea-drone-hormuz",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz",
+      "headline_original_verified": true,
+      "headline": "美军中央司令部：在霍尔木兹海峡击毁一艘企图布设水雷的伊朗革命卫队无人艇，主要航道仍无水雷",
+      "lang": "en",
+      "summary": "美国中央司令部（CENTCOM）29日发布声明称，美军观察到伊朗伊斯兰革命卫队放出一艘无人水面艇试图在霍尔木兹海峡布雷，一架美军飞机发射精确制导弹药，在其布下任何水雷前将其摧毁；声明称主要通行航道仍未发现水雷，过去数月已有逾4000艘商船在美军护航下通过海峡。《星条旗报》指出，中央司令部未说明涉事机型和具体位置，也未说明是否影响商业航运。伊朗方面暂未见回应。",
+      "source": "美国中央司令部（CENTCOM）官方声明；《星条旗报》；NHK",
+      "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4660734/us-forces-destroy-irgc-sea-drone-to-disrupt-mine-laying-attempt-in-strait-of-ho/",
+      "published": "2026-11-30 11:57 UTC+8（《星条旗报》发稿时间；CENTCOM声明标注美国时间29日）",
+      "published_iso": "2026-11-30T11:57:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "boj-ueda-rate-hike-every-meeting-dec",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "Bank of Japan to consider rate hike at every meeting, including next one: governor",
+      "headline_original_verified": true,
+      "headline": "日本央行行长植田和男：每次议息会议都会考虑加息，包括12月17-18日的下一次会议",
+      "lang": "en",
+      "summary": "共同社报道，植田和男30日在名古屋表示，日本央行将视经济和物价情况在每次政策会议上考虑加息，包括12月17日至18日的下次会议；他称金融环境仍属宽松，将基础通胀稳定在2%左右、防止过冲损害经济愈发重要。日本央行9月将政策利率从1.0%上调至1.25%，为31年来最高，10月维持不变。",
+      "source": "共同社",
+      "url": "https://english.kyodonews.net/articles/-/92961",
+      "published": "2026-11-30 10:12 UTC+8（共同社标注11:12 JST）",
+      "published_iso": "2026-11-30T10:12:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "israel-first-death-penalty-case-palestinian",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Israel to seek death penalty for Palestinian in first case under new law",
+      "headline_original_verified": true,
+      "headline": "以色列军方检察官首次依据新修订法律寻求判处一名巴勒斯坦人死刑",
+      "lang": "en",
+      "summary": "半岛电视台报道，以色列军方周日表示，已通知9月在约旦河西岸遇害的定居者内塔内尔·舒克伦家属，将依据修订后的法律起诉被控枪杀他的巴勒斯坦人卡德里·萨马拉，由军事法庭审理，这是该法首个案例。以色列议会今年3月以62票对48票通过该法，规定军事法庭对以“恐怖”行为杀害以色列人的巴勒斯坦人判处死刑；国防部长卡茨和国家安全部长本-格维尔表示欢迎，联合国人权事务高级专员蒂尔克曾称该法“严重歧视性”。",
+      "source": "半岛电视台",
+      "url": "https://www.aljazeera.com/news/2026/11/30/israel-to-seek-death-penalty-for-palestinian-in-first-case-under-new-law",
+      "published": "2026-11-30 10:04 UTC+8（半岛电视台页面标注02:04 UTC）",
+      "published_iso": "2026-11-30T10:04:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "pakistan-troops-saudi-houthis",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Pakistani forces leave to shore up Saudi defences",
+      "headline_original_verified": true,
+      "headline": "巴基斯坦向沙特派兵增强防御：为“麦加防务协定”框架下首次已知部署，应对胡塞武装持续袭击",
+      "lang": "en",
+      "summary": "《黎明报》报道，巴基斯坦三军新闻局称已派出陆军分队赴沙特，在沙特境内履行“商定承诺”，以增强其防御能力；国防部长阿西夫出席欢送仪式。总理谢里夫强调巴沙土三方《麦加联合防务协定》“不针对任何国家”、纯属防御性质。巴方未公布兵力规模和具体任务。",
+      "source": "《黎明报》（DAWN，援引巴基斯坦三军新闻局）；另见半岛电视台、美联社",
+      "url": "https://www.dawn.com/news/2048025/pakistani-forces-leave-to-shore-up-saudi-defences",
+      "published": "2026-11-30 09:03 UTC+8（页面标注06:03 PKT）",
+      "published_iso": "2026-11-30T09:03:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "approx",
+      "breaking": false,
+      "id": "trump-axios-israel-hold-iran-strikes",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 4,
+      "headline_original": "Trump to Axios: Israel shouldn't attack Iran before new government is formed",
+      "headline": "特朗普接受Axios采访：以色列在新政府组成前不应对伊朗发动新打击，称未给内塔尼亚胡“开绿灯”",
+      "summary": "Axios报道，特朗普美东29日晚接受简短采访时说“对伊朗动手前，你得先搞清楚政府是谁”，并对内塔尼亚胡所称伊朗化学武器威胁的紧迫性表示怀疑。报道称看守总理内塔尼亚胡近日再次推动恢复对伊打击；正在组阁的艾森科特担心此举会破坏组阁进程，其“正直”党随后表示支持特朗普的说法。以总理办公室否认有关两人谈话的报道细节。",
+      "source": "Axios；另见《以色列时报》、彭博、阿拉伯新闻",
+      "url": "https://www.axios.com/2026/11/30/trump-netanyahu-iran-strikes-new-government",
+      "published": "2026-11-30 上午 UTC+8（美东29日晚采访；页面显示约20:00更新）",
+      "published_iso": "2026-11-30T09:00:00+08:00"
+    },
+    {
+      "id": "trump-zelensky-ceasefire-frontline-progress",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Trump Calls Zelenskyy's Cease-Fire Proposal 'Progress' As Ukraine Talks Set To Intensify",
+      "headline_original_verified": true,
+      "headline": "特朗普称泽连斯基“沿现有战线停火”提议是“进展”，消息人士称乌克兰和谈将在未来几天加紧",
+      "lang": "en",
+      "summary": "自由欧洲电台报道，特朗普29日在白宫南草坪回答该台提问时，称泽连斯基愿意在当前接触线停火是积极进展（“我认为是”）；被问是否邀请泽连斯基出席迈阿密G20峰会时只说“走着瞧”，两名消息人士称白宫尚未发出邀请。泽连斯基此前接受半岛电视台采访时表示乌方准备停在现有阵地转入外交谈判；外交消息人士称谈判将在未来几天加紧，欧洲官员计划赴华盛顿商讨。",
+      "source": "自由欧洲电台/自由电台（RFE/RL）",
+      "url": "https://www.rferl.org/a/trump-russia-zelenskyy-ceasefire-putin-frontline/33908215.html",
+      "published": "2026-11-30 08:27 UTC+8（RFE/RL标注01:27 CET）",
+      "published_iso": "2026-11-30T08:27:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "israel-cabinet-isf-pilot-gaza",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Israel to allow pilot of International Stabilisation Force in Gaza",
+      "headline_original_verified": true,
+      "headline": "以色列内阁批准国际稳定部队“试点”进入加沙，唯一明确任务是解除哈马斯武装",
+      "lang": "en",
+      "summary": "阿联酋《国民报》报道，以色列外交部29日在X上宣布，内阁已批准国际稳定部队（ISF）首批试点人员进入加沙，称以色列目标“没有改变：解除哈马斯武装”，并表示哈马斯解除武装、加沙全面非军事化之前不会开始重建。以方未说明人员数量和来源国。“和平委员会”高级代表姆拉德诺夫称这是“关键而有意义的一步”。据新华社等报道，哈马斯发言人回应称以方决定不应转移对停火协议核心义务的关注。",
+      "source": "《国民报》（The National）",
+      "url": "https://www.thenationalnews.com/news/mena/2026/11/29/israel-to-allow-pilot-of-international-stabilisation-force-in-gaza/",
+      "published": "2026-11-30 06:09 UTC+8（《国民报》标注22:09 UTC）",
+      "published_iso": "2026-11-30T06:09:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "houthis-positive-response-oman-ceasefire",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "也门胡塞武装称对停火倡议作出“积极回应”",
+      "headline_original_verified": true,
+      "headline": "也门胡塞武装称已对阿曼斡旋的与沙特停火倡议作出“积极回应”，沙特方面尚未回应",
+      "lang": "zh-Hans",
+      "summary": "新华社报道，胡塞武装“最高政治委员会”主席马沙特29日通过马西拉电视台声明，已对阿曼斡旋的与沙特和平倡议作出“积极回应”，但沙特尚未回应。倡议要求陆海空全面停火、重开两国所有机场和港口、确保也门石油出口不受阻、释放全部被俘人员等。同日胡塞军事发言人称对沙特境内目标发动五次军事行动，包括吉达港和东部省两处天然气处理厂（沙方未确认）。",
+      "source": "新华社",
+      "url": "https://www.news.cn/world/20261130/bb61052eadf946afacc0c8d6e3e96c0b/c.html",
+      "published": "2026-11-30 早间 UTC+8（新华网页面日期30日，科威特城29日电）",
+      "published_iso": "2026-11-30T06:00:00+08:00",
+      "time_precision": "approx",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "hassett-tighten-chip-controls-china",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "US to Tighten Controls If Chips Reached China, Hassett Says",
+      "headline_original_verified": true,
+      "headline": "白宫国家经济委员会主任哈西特：若证实最先进芯片流入中国，美国将收紧出口管制",
+      "lang": "en",
+      "summary": "彭博社报道，哈西特29日在CNN《国情咨文》节目中表示，如果证实部分最先进半导体落入中国之手，美国对高端芯片的出口管制将“收紧”，下一代先进芯片的销售程序也会更加严格；但他多次淡化围绕英伟达CEO黄仁勋相关问题的影响，称流入中国的芯片很快就会过时。《华盛顿邮报》《海峡时报》等亦有报道。",
+      "source": "彭博社（Bloomberg Law）；《华盛顿邮报》；《海峡时报》",
+      "url": "https://news.bloomberglaw.com/artificial-intelligence/us-to-tighten-controls-if-chips-reached-china-hassett-says",
+      "published": "2026-11-30 05:51 UTC+8（彭博标注21:51 UTC）",
+      "published_iso": "2026-11-30T05:51:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "id": "gta6-album-billboard-200-no1",
+      "category": "游戏",
+      "focus": null,
+      "headline_original": "'Grand Theft Auto VI: The Album' Becomes First Game Soundtrack to Hit No. 1 on Billboard 200",
+      "headline_original_verified": true,
+      "headline": "《GTA6》原声专辑登顶Billboard 200，成为史上首张登顶该榜的游戏原声",
+      "lang": "en",
+      "summary": "Billboard报道，《Grand Theft Auto VI: The Album》登上12月5日刊Billboard 200榜首，是首张登顶、也是首张进入前20的游戏原声；据Luminate统计，截至11月26日一周在美国获16.5万张等效专辑销量，其中实体销量8.5万张（黑胶5.7万张）、流媒体等效7.8万张。专辑收录拉娜·德雷、杜阿·利帕、Travis Scott、SZA等艺人此前未发行的游戏内曲目。",
+      "source": "Billboard；另见IT之家",
+      "url": "https://www.billboard.com/music/chart-beat/gta-6-album-first-game-soundtrack-number-one-billboard-200-1236390682/",
+      "published": "2026-11-30 04:35 UTC+8（Billboard标注20:35 UTC）",
+      "published_iso": "2026-11-30T04:35:00+08:00",
+      "time_precision": "minute",
+      "heat": 4,
+      "breaking": false
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "focus": "OpenAI",
+      "id": "openai-astra-for-law-hiring-bi",
+      "category": "理工科",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "OpenAI wants a lawyer to make its AI smarter. Its hiring boss told us what he's looking for.",
+      "headline": "OpenAI为法律模型Astra for Law招兵：招聘律师出身的“领域专家”和前线部署工程师，专家岗基本年薪28.4万-31.5万美元",
+      "summary": "《商业内幕》报道，招聘信息显示OpenAI正招聘与律所、企业法务部门紧密合作的前线部署工程师（基本年薪18.5万-30万美元）及一名法律“领域专家”，用于改进其法律调优模型Astra for Law并设计评测任务。负责法律业务的Jason Boehmig称公司希望扩大在Harvey法律智能体基准上的领先优势；报道指出Anthropic、谷歌和微软也在争夺法律市场。",
+      "source": "《商业内幕》（Business Insider）",
+      "url": "https://www.businessinsider.com/openai-hires-legal-experts-engineers-build-astra-tools-2026-11",
+      "published": "2026-11-30 22:51 UTC+8（页面标注14:51 UTC）",
+      "published_iso": "2026-11-30T22:51:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "imamoglu-vub-degree",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "Erdogan's jailed rival gets new diploma to run for president",
+      "headline": "狱中的伊斯坦布尔市长伊马姆奥卢获比利时布鲁塞尔自由大学学位，或可借此满足总统参选资格；土检方已立案调查学位“真实性”",
+      "summary": "德国之声报道，布鲁塞尔自由大学（VUB）30日确认授予伊马姆奥卢商业经济学学士学位，称其2026年7月2日正式毕业，因其被羁押采用了替代考核方式但学术要求不变。大学学历是土耳其总统候选人的前提条件，伊马姆奥卢的伊斯坦布尔大学文凭上周被撤销。",
+      "source": "德国之声（DW）；另见《海峡时报》转引路透",
+      "url": "https://www.dw.com/en/erdogan-s-jailed-rival-gets-degree-from-belgium-to-run-for-president/a-80097505",
+      "published": "2026-11-30 22:00 UTC+8（页面datePublished 14:00 UTC）",
+      "published_iso": "2026-11-30T22:00:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "uk-ajax-costs-8bn",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "Army's Ajax armoured vehicle programme costs to rise to more than £8bn",
+      "headline": "英国陆军“阿贾克斯”装甲车项目成本将超80亿英镑：独立审查揭质量与安全严重问题，国防部追加22亿英镑但不取消",
+      "summary": "BBC报道，Simcock审查认定该车在2025年11月宣布具备初始作战能力时“并不适合且未准备好”部署，并指国防部未听取士兵关切；约30名士兵曾因噪音和振动出现不适。国防部长助理波拉德接受审查结论，30日批准增拨22亿英镑，项目总成本超80亿英镑、共589辆，已落后计划近十年。",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmvg2wrjxd1qo",
+      "published": "2026-11-30 21:54 UTC+8（页面datePublished 13:54 UTC）",
+      "published_iso": "2026-11-30T21:54:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "china-110-stations-record-warmth",
+      "category": "其他",
+      "lang": "zh-Hans",
+      "heat": 3,
+      "headline_original": "中国超110个国家气象站刷新11月下旬最高气温历史极值",
+      "headline": "中国超110个国家气象站刷新11月下旬最高气温纪录，石家庄达25℃；南方部分城市或首次在12月冲上30℃",
+      "summary": "中新社报道，截至30日15时全国超110个国家气象站刷新11月下旬最高气温历史极值，石家庄将原纪录提高4℃以上。中央气象台预报未来五天南方大部偏高8℃以上；专家称超强厄尔尼诺是背景而非直接原因，12月4日起中东部将有大范围雨雪降温。",
+      "source": "中国新闻网（中新社）",
+      "url": "https://www.chinanews.com.cn/sh/2026/11-30/10740297.shtml",
+      "published": "2026-11-30 21:41 UTC+8",
+      "published_iso": "2026-11-30T21:41:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "drc-rebels-take-luvungi",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "Rebels take key town in eastern Congo in renewed push against army",
+      "headline": "【消息人士称】刚果（金）东部叛军攻占战略城镇卢文吉，外界担忧其再度推进至布隆迪边境重镇乌维拉",
+      "summary": "路透社援引一名叛军高层和当地目击者称，叛军周日夜间至周一与政府军激战后控制了南基伍省卢文吉镇，该镇位于乌维拉以北约65公里。报道称这些叛军受卢旺达部队支持，去年12月曾短暂攻占乌维拉；红十字会官员称数千名平民聚集在布隆迪边境。刚果（金）军方未回应。",
+      "source": "《海峡时报》（转引路透社）",
+      "url": "https://www.straitstimes.com/world/rebels-take-key-town-in-eastern-congo-in-renewed-push-against-army",
+      "published": "2026-11-30 21:37 UTC+8",
+      "published_iso": "2026-11-30T21:37:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "mlcc-shortage-trendforce-2027",
+      "category": "理工科",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "Global AI buildout faces bottleneck as MLCC makers max out capacity into 2027",
+      "headline": "TrendForce：AI数据中心需求挤爆产能，多层陶瓷电容（MLCC）短缺将持续至2027年上半年",
+      "summary": "《南华早报》报道，台北市场研究机构TrendForce 30日发布报告称，AI级MLCC供需缺口持续扩大，短缺预计持续到2027年上半年；2027年一季度AI服务器订单预计环比增长约5%。MLCC几乎用于所有现代电子产品中的稳压和滤波。",
+      "source": "《南华早报》（援引TrendForce报告）",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3376318/global-ai-buildout-faces-bottleneck-mlcc-makers-max-out-capacity-2027",
+      "published": "2026-11-30 21:30 UTC+8",
+      "published_iso": "2026-11-30T21:30:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "cyber-monday-adobe-15bn-gta6",
+      "category": "其他",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "GTA VI, new gadgets to push Cyber Monday sales over $15 billion, data shows",
+      "headline": "Adobe预测美国“网络星期一”线上消费达152亿至157亿美元、同比增7%-10%，《GTA6》和新款手机带动",
+      "summary": "CNA转引路透报道，Adobe Analytics预计今年网络星期一将是2026年最大线上购物日，感恩节五天购物季消费超475亿美元；电子游戏、电子产品和玩具是热门品类，受《GTA6》和iPhone Duo等新品带动。网络星期一“先买后付”预计首次超10亿美元，AI导流至零售网站的流量预计增长88%。",
+      "source": "CNA（转引路透社）",
+      "url": "https://www.channelnewsasia.com/business/gta-vi-new-gadgets-push-cyber-monday-sales-over-15-billion-data-shows-6593066",
+      "published": "2026-11-30 21:17 UTC+8",
+      "published_iso": "2026-11-30T21:17:00+08:00"
+    },
+    {
+      "id": "tes6-sentinel-todd-howard-wapo",
+      "category": "游戏",
+      "focus": null,
+      "headline_original": "Todd Howard confirms The Elder Scrolls 6: Sentinel definitely takes place in Hammerfell, insists Bethesda's progress is \"where we planned to be\"",
+      "headline_original_verified": true,
+      "headline": "【更新】陶德·霍华德首次明确《上古卷轴6：Sentinel》舞台为锤落省（Hammerfell），称进度“符合计划”，仍未给出发售窗口",
+      "lang": "en",
+      "summary": "Eurogamer援引《华盛顿邮报》专访报道，贝塞斯达的陶德·霍华德称“我们很久很久以前就知道是锤落省”，首次正式确认此前仅由预告暗示的舞台；Eurogamer指出游戏可能还延伸到相邻的高岩省。霍华德此前在同一专访中表示无法确认发售窗口，但开发进度符合计划，工作室大部分人已投入该作。",
+      "source": "Eurogamer（援引《华盛顿邮报》专访）；另见《华盛顿邮报》",
+      "url": "https://www.eurogamer.net/bethesda-elder-scrolls-6-sentinel-region-map",
+      "published": "2026-11-30 20:53 UTC+8（页面标注12:53 p.m. UTC）",
+      "published_iso": "2026-11-30T20:53:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "nppa-nov-205-games-approved",
+      "category": "游戏",
+      "lang": "zh-Hans",
+      "heat": 3,
+      "headline_original": "205 款游戏获批，国家新闻出版署公布 11 月国产网络游戏审批名单",
+      "headline": "国家新闻出版署公布11月国产网络游戏审批信息：205款获批，含网易《雾海之下》",
+      "summary": "IT之家报道，国家新闻出版署30日公布2026年11月国产网络游戏审批信息，共205款游戏获批，涵盖移动、客户端及网页等平台。10月共下发195款版号（国产183款、进口12款）；截至10月底今年累计获批1766个。",
+      "source": "IT之家（援引国家新闻出版署公告）",
+      "url": "https://www.ithome.com/1/034/709.htm",
+      "published": "2026-11-30 20:26 UTC+8",
+      "published_iso": "2026-11-30T20:26:00+08:00"
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "focus": null,
+      "id": "swiss-six-arrested-neuhausen-mosque",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "Swiss mosque closed, six terror suspects arrested",
+      "headline": "瑞士反恐行动：三州搜查19处、逮捕6名涉嫌支持“基地”组织和“伊斯兰国”的嫌疑人，诺伊豪森一座清真寺被关闭",
+      "summary": "瑞士资讯网（Keystone-SDA）报道，瑞士联邦检察院宣布，联邦警察局在沙夫豪森、苏黎世和图尔高三州执行19次搜查，逮捕6名26至35岁男子，他们涉嫌支持和参与恐怖组织，包括在诺伊豪森清真寺周边散布“基地”组织和“伊斯兰国”宣传；警方已关闭该清真寺。其中一人曾多次因类似罪行被定罪。",
+      "source": "瑞士资讯网（swissinfo.ch / Keystone-SDA）；另见路透社、SRF",
+      "url": "https://www.swissinfo.ch/eng/various/a-mosque-closed-in-neuhausen-sh-and-six-people-arrested/92461184",
+      "published": "2026-11-30 20:25 UTC+8（页面标注13:25 CET）",
+      "published_iso": "2026-11-30T20:25:00+08:00"
+    },
+    {
+      "id": "senegal-faye-threatens-dissolve-parliament",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Why Senegal's president is threatening to dissolve parliament",
+      "headline_original_verified": true,
+      "headline": "塞内加尔总统法耶威胁解散桑科派主导的议会：预算争端与债务危机升级，12月2日起可依宪解散",
+      "lang": "en",
+      "summary": "BBC报道，法耶周日在国家电视台表示不会让国家“陷入停滞”；他自12月2日起有权解散国民议会，可能触发提前选举。前总理桑科领导的“帕斯特夫”党在议会占绝对多数，多次否决2026、2027年预算方案；塞内加尔正寻求IMF约22亿美元贷款计划以应对债务压力，该计划尚待IMF执董会批准。",
+      "source": "BBC News",
+      "url": "https://www.bbc.com/news/articles/ckge3rzjv0wvo",
+      "published": "2026-11-30 19:35 UTC+8",
+      "published_iso": "2026-11-30T19:35:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "focus": null,
+      "id": "fort-hood-hasan-stay-hearing",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "US judge to hear Fort Hood shooter Hasan's argument for stay of execution",
+      "headline": "胡德堡枪击案凶手哈桑30日出庭请求暂缓执行死刑；行刑定于周四，或成美军1961年以来首次处决",
+      "summary": "路透社报道，2009年在胡德堡枪杀13人的前陆军少校尼达尔·哈桑30日在堪萨斯州联邦法院请求法官马蒂维暂缓其定于本周四执行的枪决，以便提出人身保护令挑战，理由包括审判时被禁止提出特定辩护、特朗普和赫格塞思批准行刑日期和方式违规等。特朗普政府反对暂缓。美军自1961年以来未执行过军事法庭判处的死刑。",
+      "source": "路透社（经StreetInsider转载）；另见美联社、NPR",
+      "url": "https://www.streetinsider.com/Reuters/US+judge+to+hear+Fort+Hood+shooter+Hasans+argument+for+stay+of+execution/27410549.html",
+      "published": "2026-11-30 19:07 UTC+8（页面标注美东6:07）",
+      "published_iso": "2026-11-30T19:07:00+08:00"
+    },
+    {
+      "id": "meta-eu-dsa-commitments-two-clicks",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "Meta makes it easier to report illegal content, avoids EU tech fine",
+      "headline_original_verified": true,
+      "headline": "Meta向欧盟承诺简化非法内容举报与申诉流程，避免《数字服务法》巨额罚款",
+      "lang": "en",
+      "summary": "路透社报道（CNA刊发），欧盟委员会30日宣布接受Meta承诺：Facebook和Instagram用户举报非法内容的步骤从11至20次点击减为2次，可直接选择诈骗、违禁商品等类别而无需提供法律解释；申诉时可补充更多说明并附最多3个文件。欧委会去年指控Meta违反DSA，违规最高可罚全球年营收的6%。",
+      "source": "路透社（CNA刊发）；另见欧盟委员会官网",
+      "url": "https://www.channelnewsasia.com/business/meta-makes-it-easier-report-illegal-content-avoids-eu-tech-fine-6592631",
+      "published": "2026-11-30 19:02 UTC+8",
+      "published_iso": "2026-11-30T19:02:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "china-cross-border-gambling-regulation",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "李强签署国务院令 公布《跨境赌博防治条例》",
+      "headline_original_verified": true,
+      "headline": "李强签署国务院令公布《跨境赌博防治条例》，2027年1月1日起施行",
+      "lang": "zh-Hans",
+      "summary": "新华社报道，条例共7章34条，强化出境管理，防范以务工、旅游等名义赴境外参赌；压实电信、互联网企业涉赌信息监测处置责任，依法阻断境外赌博网站和应用传播；加强对利用虚拟货币转移资金等行为的监管，要求银行和支付机构完善异常账户、可疑交易监测。",
+      "source": "新华社（新华网）",
+      "url": "https://www.news.cn/politics/leaders/20261130/72ff85c401604f5c9e21528b2d3c2562/c.html",
+      "published": "2026-11-30 19:01 UTC+8",
+      "published_iso": "2026-11-30T19:01:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "focus": null,
+      "id": "russian-drone-7km-polish-border",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "Russian attacks kill 5, injure 57 across Ukraine over past day as Russian drone strikes 7 kilometers from Polish border",
+      "headline": "俄军夜袭乌克兰出动139架无人机，一架落在距波兰边境口岸小镇多罗胡斯克仅7公里处；波兰军方称未进入其领空",
+      "summary": "《基辅独立报》报道，乌克兰空军称俄军30日夜间发射139架无人机（含109架喷气式），击落或压制104架；一架无人机击中距波兰边境城镇多罗胡斯克约7公里处，波兰武装部队表示俄无人机未进入波兰领空。过去一天俄军袭击在乌克兰造成5人死亡、57人受伤，其中包括7名儿童。",
+      "source": "《基辅独立报》（The Kyiv Independent）",
+      "url": "https://kyivindependent.com/russian-attacks-kill-5-injure-57-across-ukraine-over-past-day-as-russian-drone-strikes-7-kilometers-from-polish-border/",
+      "published": "2026-11-30 19:01 UTC+8（页面标注13:01 基辅时间）",
+      "published_iso": "2026-11-30T19:01:00+08:00"
+    },
+    {
+      "id": "malaysia-anwar-postpones-bangladesh",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Malaysia PM postpones Bangladesh visit over host's political unrest",
+      "headline_original_verified": true,
+      "headline": "孟加拉国局势紧张：哈西娜扬言12月回国，马来西亚总理安瓦尔推迟原定12月7-8日的访问",
+      "lang": "en",
+      "summary": "CNA报道，马来西亚总理安瓦尔30日在脸书宣布推迟访问孟加拉国，理由是当地政治动荡和暴力风险，包括前临时政府首脑尤努斯住所本月遭纵火。被判死刑、流亡印度的前总理哈西娜誓言12月16日回国，近日敌对政治团体冲突已致2人死亡，被禁的人民联盟号召全国抗议。",
+      "source": "CNA（亚洲新闻台）",
+      "url": "https://www.channelnewsasia.com/asia/malaysia-anwar-postpone-bangladesh-visit-unrest-6592591",
+      "published": "2026-11-30 18:51 UTC+8",
+      "published_iso": "2026-11-30T18:51:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "gta6-title-update-1003",
+      "category": "游戏",
+      "focus": null,
+      "headline_original": "GTA 6 Update 1.003.000 Is Live Today – November 30 Patch Notes",
+      "headline_original_verified": true,
+      "headline": "《GTA6》发布第二个上市后更新1.003.000：修复各章节任务卡关、天气不下雨与崩溃问题",
+      "lang": "en",
+      "summary": "VICE报道，Rockstar为PS5和Xbox Series X|S推送更新，修复阻碍主线和支线任务推进的漏洞、第3章无法切换Jason与Lucia、天气卡住或变化过快、Xbox恢复游戏后帧率异常及多处崩溃黑屏；PS5版约1.18GB，分三批推送。",
+      "source": "VICE",
+      "url": "https://www.vice.com/en/article/gta-6-update-1-003-000-patch-notes/",
+      "published": "2026-11-30 18:51 UTC+8（页面标注5:51am ET）",
+      "published_iso": "2026-11-30T18:51:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "iran-starlink-legitimate-spoils",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "'美기지 타격에 스타링크 썼나' 묻자 이란 \"정당한 전리품\"",
+      "headline_original_verified": true,
+      "headline": "被问是否用星链终端袭击美军基地，伊朗外交部发言人不承认也不否认，称缴获设备是“正当战利品”",
+      "lang": "ko",
+      "summary": "韩联社开罗报道，伊朗外交部发言人巴加埃30日在例行记者会上回应美媒“伊朗用缴获的星链终端强化攻击美军基地无人机指挥”的报道时称，这些设备本为制造动乱而送入伊朗，“结果成了正当的战利品”，如何使用由缴获方决定。他同时否认伊朗与造成两名意大利人死亡的科威特军事设施无人机袭击有关。SpaceX此前称相关报道“完全不实”。",
+      "source": "韩联社（연합뉴스）",
+      "url": "https://www.yna.co.kr/view/AKR20261130169200079",
+      "published": "2026-11-30 18:49 UTC+8（韩联社标注19:49 KST）",
+      "published_iso": "2026-11-30T18:49:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "morgan-stanley-kospi-target-7000",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "모건스탠리, 내년 코스피 목표치 9,000→7,000 하향",
+      "headline_original_verified": true,
+      "headline": "摩根士丹利将2027年底KOSPI目标从9000点下调至7000点，维持“增持”评级",
+      "lang": "ko",
+      "summary": "韩联社报道，摩根士丹利在《2027年韩国展望》报告中将明年底KOSPI目标由9000下调至7000，较30日收盘价5221.17点仍有约34%上行空间；乐观情景9000点、悲观情景4000点，未来3-6个月区间预计4000-6500点。报告认为受美联储政策、中东紧张局势和AI投资等不确定性影响，更可能是缓慢复苏而非V型反弹。",
+      "source": "韩联社（연합뉴스）",
+      "url": "https://www.yna.co.kr/view/AKR20261130169800008",
+      "published": "2026-11-30 18:47 UTC+8（韩联社标注19:47 KST）",
+      "published_iso": "2026-11-30T18:47:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "india-gdp-q2-79pct",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "India’s economy expands 7.9% in the second quarter, beating estimates",
+      "headline_original_verified": true,
+      "headline": "印度7-9月GDP同比增长7.9%，高于路透调查预期的7.6%；通胀已连续超6%，市场预计央行12月再加息",
+      "lang": "en",
+      "summary": "CNBC报道，印度统计部30日公布，截至9月的季度经济增长7.9%，主要由金融、房地产、IT和专业服务拉动，私人消费增长7.1%，上一季度为7.8%。印度10月零售通胀率为6.09%，超出央行6%的上限；印度储备银行上月自2023年以来首次加息25个基点，市场普遍预计12月会议将再次加息。",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html",
+      "published": "2026-11-30 18:37 UTC+8（页面标注10:37 UTC）",
+      "published_iso": "2026-11-30T18:37:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "la-quake-100-aftershocks",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "More than 100 aftershocks so far recorded after Los Angeles earthquake",
+      "headline_original_verified": true,
+      "headline": "洛杉矶周六5.0级地震后已记录逾100次余震，数次超过4级；LAX机场玻璃震碎",
+      "lang": "en",
+      "summary": "BBC报道，周六上午震中位于加州近海的5.0级地震令洛杉矶多处住宅和商铺受损，洛杉矶国际机场窗户被震碎，为该地区十多年来最强震感。加州理工学院地震学家称已记录100多次余震，其中数次超过4级，余震正在减弱，可能持续一两周，仍“在正常范围内”。",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cwp835zjx5d8o",
+      "published": "2026-11-30 18:37 UTC+8（页面标注10:37 UTC）",
+      "published_iso": "2026-11-30T18:37:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "cook-county-court-paper-only",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "US county court is now paper-only following cybersecurity incident",
+      "headline_original_verified": true,
+      "headline": "美国库克县巡回法院遭网络安全事件致案件管理系统瘫痪，即日起全部案件改为纸质人工处理",
+      "lang": "en",
+      "summary": "The Verge报道，芝加哥所在的库克县巡回法院书记官办公室称，感恩节当天其在线门户遭网络安全事件攻击，案件管理系统下线，自11月30日起“所有案件类型”改为人工纸质处理，直至系统恢复；办公室称用户个人信息未泄露，事件仍在调查，庭审照常进行。",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1046182/cyberattack-cook-county-court-paper-only-filings",
+      "published": "2026-11-30 18:35 UTC+8（页面标注10:35 UTC）",
+      "published_iso": "2026-11-30T18:35:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "korea-post-hack-730k",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "인터넷우체국 해킹에 73만여명 이름·주소·전화번호 털려",
+      "headline_original_verified": true,
+      "headline": "韩国“网上邮局”遭黑客攻击，约73万人姓名、地址、电话号码泄露",
+      "lang": "ko",
+      "summary": "韩联社报道，韩国科学技术信息通信部邮政事业本部30日公布，11月17日至24日的8天内，经网上邮局“收件人变更投递地点服务”泄露的个人信息共约73万人，包括姓名、地址和电话号码。邮政事业本部25日上午察觉被黑迹象，已向个人信息保护委员会申报并请警方调查。",
+      "source": "韩联社（연합뉴스）",
+      "url": "https://www.yna.co.kr/view/AKR20261130168400017",
+      "published": "2026-11-30 18:31 UTC+8（韩联社标注19:31 KST）",
+      "published_iso": "2026-11-30T18:31:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "dram-nov-up-nand-first-drop",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "11월 D램 가격 1.8% 상승…낸드는 23개월 만에 하락 전환",
+      "headline_original_verified": true,
+      "headline": "11月DRAM合约价仅涨1.8%、涨幅大幅放缓；NAND闪存23个月来首次转跌，环比降8%",
+      "lang": "ko",
+      "summary": "韩联社援引DRAMeXchange数据，11月PC用DDR4 8Gb平均固定交易价为28美元，较上月涨1.8%，连涨8个月并创新高，但此前月涨幅为4%-25%。存储卡/U盘用128Gb MLC NAND均价28.2美元，环比降8.0%，为自2025年1月以来首次下跌。母公司TrendForce称PC需求疲软，2027-2028年DRAM需求前景也在恶化。",
+      "source": "韩联社（연합뉴스）；数据来自DRAMeXchange/TrendForce",
+      "url": "https://www.yna.co.kr/view/AKR20261130168000003",
+      "published": "2026-11-30 18:26 UTC+8（韩联社标注19:26 KST）",
+      "published_iso": "2026-11-30T18:26:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "lee-special-counsel-fabricated-indictments",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "李대통령, 조작기소 특검에 이임성 임명…최장 200일간 수사(종합)",
+      "headline_original_verified": true,
+      "headline": "【更新】李在明任命执政党推荐的检察官出身律师李林成为“捏造起诉”特检，最长调查200天",
+      "lang": "en",
+      "summary": "韩联社报道，韩国总统李在明30日任命共同民主党推荐的李林成（音）律师为调查尹锡悦政府时期检察厅、国情院、监察院等机构涉嫌“捏造侦查和起诉”的特别检察官，最长可调查200天，调查对象包括大庄洞开发、双方集团对朝汇款等涉及李在明本人案件的侦查起诉过程。国民力量党拒绝推荐人选，称其为“越狱特检”并表示反对。",
+      "source": "韩联社（연합뉴스）",
+      "url": "https://www.yna.co.kr/view/AKR20261130165252001",
+      "published": "2026-11-30 18:24 UTC+8（韩联社综合稿标注19:24 KST；快讯17:52）",
+      "published_iso": "2026-11-30T18:24:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "japan-uae-triple-oil-stockpile",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "Japan, UAE agree to triple joint oil stockpiling capacity in Japan",
+      "headline_original_verified": true,
+      "headline": "日本与阿联酋同意将在日联合石油储备容量增至三倍：新增最多1600万桶，日方拟另购最多800万桶阿联酋原油",
+      "lang": "en",
+      "summary": "路透社报道（CNA刊发），日本经济再生担当相赤泽亮正与阿联酋工业部长兼ADNOC首席执行官苏尔坦·贾比尔30日在东京会谈后宣布，日本将在现有800万桶基础上为阿联酋新增最多1600万桶原油储存容量，并视市场情况购入最多800万桶阿联酋原油充实国家储备。本月早些时候日本与沙特也达成类似协议。",
+      "source": "路透社（CNA刊发）",
+      "url": "https://www.channelnewsasia.com/business/japan-uae-agree-triple-joint-oil-stockpiling-capacity-in-japan-6592541",
+      "published": "2026-11-30 18:19 UTC+8",
+      "published_iso": "2026-11-30T18:19:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "iraq-life-terms-french-isis-nice-voice",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Iraq hands life terms to French ISIS nationals",
+      "headline_original_verified": true,
+      "headline": "伊拉克再判7名法国籍“伊斯兰国”成员终身监禁，包括2016年尼斯袭击案中宣称负责的“声音”主人吉阿尔",
+      "lang": "en",
+      "summary": "据法新社记者（《海峡时报》刊发），伊拉克30日以加入“伊斯兰国”罪判处7名法国公民终身监禁、另有3人获刑15年，9月以来在伊受审获刑的法国人增至45人。被判终身监禁者包括阿德里安·吉阿尔，他被认定是录音宣称“伊斯兰国”对2016年7月造成86人死亡的尼斯袭击负责的人。这批47名法国人于2025年从叙利亚库尔德监狱移交伊拉克。",
+      "source": "法新社（《海峡时报》刊发）",
+      "url": "https://www.straitstimes.com/world/middle-east/iraq-hands-life-terms-to-seven-more-french-nationals-over-isis-membership",
+      "published": "2026-11-30 18:00 UTC+8（《海峡时报》）",
+      "published_iso": "2026-11-30T18:00:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "kremlin-regrets-estonia-border-closure",
+      "category": "社会政治",
+      "focus": null,
+      "headline_original": "Kremlin says Estonia's border closure with Russia will cause suffering to people on both sides",
+      "headline_original_verified": true,
+      "headline": "爱沙尼亚12月1日起关闭对俄边境口岸至少半年，克宫称“两边民众都将受苦”、视为不友好政策延续",
+      "lang": "en",
+      "summary": "路透社报道（《海峡时报》刊发），爱沙尼亚指控俄罗斯安全部门策划对一家爱国防企业的纵火未遂袭击（俄方否认），决定自12月1日起关闭对俄边境口岸至少六个月。克宫发言人佩斯科夫30日表示遗憾，称决定将给习惯往来的边境居民带来困难，但俄方目前与爱方及欧洲没有接触、无法改变局面。",
+      "source": "路透社（《海峡时报》刊发）",
+      "url": "https://www.straitstimes.com/world/europe/kremlin-says-estonias-border-closure-with-russia-will-cause-suffering-to-people-on-both-sides",
+      "published": "2026-11-30 17:47 UTC+8（《海峡时报》）",
+      "published_iso": "2026-11-30T17:47:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "world-athletics-awards-dos-santos-russell",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "Record-breaking dos Santos, Russell named World Athletes of the Year",
+      "headline_original_verified": true,
+      "headline": "世界田联年度颁奖：巴西400米栏名将多斯桑托斯、美国100米栏选手拉塞尔当选年度最佳；中国标枪新星颜子弈获女子新星奖",
+      "lang": "en",
+      "summary": "半岛电视台报道，多斯桑托斯与拉塞尔2026年在各自项目保持不败并在苏黎世分别创下45秒80和12秒09的世界纪录；肯尼亚的萨维凭伦敦马拉松1小时59分30秒首次跑进2小时获首届年度时刻奖。美国小将卢特肯豪斯和中国选手颜子弈（创U20标枪世界纪录71.74米）获男女新星奖。",
+      "source": "半岛电视台",
+      "url": "https://www.aljazeera.com/sports/2026/11/30/record-breaking-dos-santos-russell-named-world-athletes-of-the-year",
+      "published": "2026-11-30 17:20 UTC+8（页面标注09:20 UTC）",
+      "published_iso": "2026-11-30T17:20:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "china-top500-enterprises-2026",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "中国企联发布 2026 中国企业 500 强：国家电网蝉联榜首，京东为前十唯一民营企业",
+      "headline_original_verified": true,
+      "headline": "2026中国企业500强发布：国家电网蝉联榜首，京东居第8为前十唯一民企；500强营收合计110.48万亿元",
+      "lang": "zh-Hans",
+      "summary": "IT之家报道，中国企业联合会、中国企业家协会30日发布榜单，500强营收110.48万亿元、同比增0.30%，营收超千亿元企业275家；研发强度2.02%，为2002年以来最高。中国石油、中国石化分列二、三位；华为第20、比亚迪第24、腾讯第25、小米第55（升21位）。",
+      "source": "IT之家（援引中国企联发布）",
+      "url": "https://www.ithome.com/1/034/575.htm",
+      "published": "2026-11-30 17:02 UTC+8（IT之家RSS时间）",
+      "published_iso": "2026-11-30T17:02:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "chinese-bci-als-cai-lei-speech",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "Chinese-language brain-computer interface helps ALS patient ‘speak’ in real time",
+      "headline_original_verified": true,
+      "headline": "首个无线中文脑机接口临床试验：渐冻症患者、京东前副总裁蔡磊恢复实时“说话”能力",
+      "lang": "en",
+      "summary": "《南华早报》报道，研究团队在上海发布会上称，一项无线中文脑机植入物的首次临床试验让已瘫痪失语的渐冻症（ALS）患者蔡磊恢复了自发言语交流；团队成员表示该技术有望在两到三年内惠及更多患者。",
+      "source": "《南华早报》",
+      "url": "https://www.scmp.com/business/article/3376249/chinese-language-brain-computer-interface-helps-als-patient-speak-real-time",
+      "published": "2026-11-30 17:00 UTC+8",
+      "published_iso": "2026-11-30T17:00:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "a-shares-chinext-up-4pct",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "A股持续放量上涨 创业板指周一涨逾4％",
+      "headline_original_verified": true,
+      "headline": "A股延续涨势：创业板指收涨4.02%，深证成指涨3.14%、上证指数涨1.89%报3674点，两市成交约2.32万亿元",
+      "lang": "zh-Hans",
+      "summary": "中新社报道，国务院常务会议提出加力发挥“国家队”稳市作用后，A股30日继续放量上涨，沪深两市成交约23237亿元，较前一交易日放量约3239亿元；机器人、半导体、电子化学品板块分别涨9.89%、7.6%和7.05%。",
+      "source": "中新社",
+      "url": "https://www.chinanews.com.cn/cj/2026/11-30/10740142.shtml",
+      "published": "2026-11-30 16:52 UTC+8（中新网滚动新闻时间）",
+      "published_iso": "2026-11-30T16:52:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "lavrov-vedomosti-europe-war-madness",
+      "category": "社会政治",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "NATO chief’s call to prepare for war, Russia’s security: Lavrov’s remarks",
+      "headline": "拉夫罗夫在《消息报》撰文：吕特呼吁北约社会备战是“彻头彻尾的疯狂”，称欧洲公开计划3至5年内与俄开战",
+      "summary": "塔斯社报道，俄外长拉夫罗夫30日在《消息报》（Vedomosti）发表文章，称北约秘书长吕特11月23日要求成员国让全社会为战争做准备是“彻头彻尾的疯狂”，并称欧洲在学说文件中把俄列为长期威胁、“公开设想甚至计划”在未来三到五年内与俄发生武装冲突。他警告北约正规部队若正式进驻乌克兰将大幅增加与俄直接军事对抗的风险。",
+      "source": "塔斯社（TASS）；另见卫星通讯社、bne IntelliNews",
+      "url": "https://tass.com/politics/2226853",
+      "published": "2026-11-30 16:43 UTC+8（页面datePublished 08:43 UTC）",
+      "published_iso": "2026-11-30T16:43:00+08:00"
+    },
+    {
+      "id": "riverlane-1-2bn-valuation",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "Nvidia-backed UK quantum start-up Riverlane valued at $1.2 billion after fund raising",
+      "headline_original_verified": true,
+      "headline": "英伟达投资的英国量子纠错公司Riverlane完成1.4亿美元融资，估值达12亿美元",
+      "lang": "en",
+      "summary": "路透社报道，剑桥大学2016年分拆成立的Riverlane专注量子纠错，本轮由Planet First Partners领投，AMD Ventures、英伟达和Rigetti参投，累计融资超2.5亿美元；资金将用于开发量子纠错软硬件、拓展美国和亚太业务。CEO布赖尔利称目标最早在本十年末实现实用规模量子计算。",
+      "source": "路透社（经CNA）",
+      "url": "https://www.channelnewsasia.com/business/nvidia-backed-uk-quantum-start-up-riverlane-valued-12-billion-after-fund-raising-6592356",
+      "published": "2026-11-30 16:38 UTC+8（CNA）",
+      "published_iso": "2026-11-30T16:38:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "biomanufacturing-15th-five-year-plan",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "工业和信息化部等四部门印发《生物制造产业发展“十五五”规划》",
+      "headline_original_verified": true,
+      "headline": "工信部等四部门印发《生物制造产业发展“十五五”规划》：力争2030年生物制造产值较“十四五”末翻一番",
+      "lang": "zh-Hans",
+      "summary": "中新网报道，规划部署夯实技术创新基础、推动生产提质升级、深化人工智能融合、丰富多元产品供给、优化产业发展布局、健全支撑保障体系6方面19项主要任务，预计到2030年生物制造产值规模力争较“十四五”末翻一番，成为重要生产方式。",
+      "source": "中新网",
+      "url": "https://www.chinanews.com.cn/cj/2026/11-30/10740127.shtml",
+      "published": "2026-11-30 16:15 UTC+8（中新网滚动新闻时间）",
+      "published_iso": "2026-11-30T16:15:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "neymar-500-career-goals",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "Neymar passes 500 goals: Brazil legend scores twice in Santos win",
+      "headline_original_verified": true,
+      "headline": "内马尔职业生涯进球突破500个：任意球破门达成里程碑，桑托斯3:2客胜维多利亚",
+      "lang": "en",
+      "summary": "BBC报道，34岁的内马尔在巴甲桑托斯客场3:2战胜维多利亚的比赛中先以任意球打进生涯第500球，随后又罚进点球。他是巴西国家队历史射手王（130场80球），称“作为边锋或中场打进500球并不容易”。",
+      "source": "BBC体育",
+      "url": "https://www.bbc.co.uk/sport/football/articles/ckge35g3945yo",
+      "published": "2026-11-30 16:07 UTC+8（BBC标注08:07 UTC）",
+      "published_iso": "2026-11-30T16:07:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "no-asteroids-steam-19k",
+      "category": "游戏",
+      "focus": null,
+      "headline_original": "マルチ対応“地球に迫る小惑星”解体ゲーム『No Asteroids』がSteamで新たなブーム、同接約2万人に。「500万立方m」の岩をひたすら削る、間に合わないと滅亡",
+      "headline_original_verified": true,
+      "headline": "最多8人合作的“拆小行星”采矿游戏《No Asteroids》Steam爆火：同时在线峰值约1.9万，好评率95%",
+      "lang": "ja",
+      "summary": "AUTOMATON报道，Unruled Games于11月25日在Steam推出采矿放置类游戏《No Asteroids》，玩家需在90天内挖光一颗体积500万立方米、正飞向地球的小行星，支持单人及最多8人联机。据SteamDB，该作上线后同时在线迅速破万，峰值约1.9万人；约2300条评测中95%好评，获“好评如潮”。",
+      "source": "AUTOMATON",
+      "url": "https://automaton-media.com/articles/newsjp/20261130-481699/",
+      "published": "2026-11-30 15:32 UTC+8（页面标注16:32 JST）",
+      "published_iso": "2026-11-30T15:32:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "zeka-pohang-ambassador",
+      "category": "游戏",
+      "focus": "英雄联盟",
+      "headline_original": "아시안게임 e스포츠 금메달리스트 '제카', 고향 포항 알린다",
+      "headline_original_verified": true,
+      "headline": "韩华生命中单Zeka（金建佑）获聘家乡浦项市宣传大使，任期两年",
+      "lang": "ko",
+      "summary": "韩联社报道，韩国庆尚北道浦项市30日在市政府聘任2026爱知·名古屋亚运会电竞金牌得主、英雄联盟职业选手金建佑（ID：Zeka）为宣传大使，未来两年参与市政宣传内容制作及地方节庆、文旅推广。Zeka出身浦项，曾获2022年英雄联盟全球总决赛冠军。",
+      "source": "韩联社（연합뉴스）",
+      "url": "https://www.yna.co.kr/view/AKR20261130142100053",
+      "published": "2026-11-30 15:30 UTC+8（韩联社标注16:30 KST）",
+      "published_iso": "2026-11-30T15:30:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "davis-cup-italy-fourth-straight",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "Musetti guides Italy past Alcaraz’s Spain to fourth straight Davis Cup win",
+      "headline_original_verified": true,
+      "headline": "戴维斯杯决赛：意大利2:1击败阿尔卡拉斯领衔的西班牙，成为1968-72年美国之后首支四连冠球队",
+      "lang": "en",
+      "summary": "法新社报道（半岛电视台转载），在博洛尼亚举行的决赛中，穆塞蒂先胜霍达尔，阿尔卡拉斯扳平后，穆塞蒂/瓦瓦索里在决胜双打6:2、7:5击败阿尔卡拉斯/格拉诺列尔斯，意大利夺得戴维斯杯四连冠，戴杯17连胜。",
+      "source": "法新社（经半岛电视台）",
+      "url": "https://www.aljazeera.com/sports/2026/11/30/musetti-guides-italy-past-alcarazs-spain-to-fourth-straight-davis-cup-win",
+      "published": "2026-11-30 15:25 UTC+8（半岛电视台RSS时间；决赛于当地29日进行）",
+      "published_iso": "2026-11-30T15:25:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "baidu-first-cash-dividend-board",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "上市 21 年来首次，百度拟启动现金分红",
+      "headline_original_verified": true,
+      "headline": "百度港交所公告：董事会将于12月10日开会审议首次现金股息，为上市以来首次披露派息安排",
+      "lang": "zh-Hans",
+      "summary": "IT之家报道，百度30日在港交所公告，董事会正考虑宣派及派付公司首次现金股息以提升股东回报，将于12月10日召开会议审议；若决定进行，须以董事会决议案方式批准。百度此前在三季度财报电话会上表示预计年底前宣布首次派息，但需董事会批准并视市场情况而定。",
+      "source": "IT之家（援引百度港交所公告）",
+      "url": "https://www.ithome.com/1/034/449.htm",
+      "published": "2026-11-30 15:24 UTC+8（IT之家RSS时间）",
+      "published_iso": "2026-11-30T15:24:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "openai-korea-dots-3rd-chatgpt-4th",
+      "category": "理工科",
+      "focus": "OpenAI",
+      "headline_original": "韓, 오픈AI '닷츠' 이용자 세계 3위…챗GPT 프로 구독 5위권",
+      "headline_original_verified": true,
+      "headline": "OpenAI发布ChatGPT四周年韩国数据：韩国AI智能体Dots周活跃用户居全球第3，ChatGPT Pro付费订阅进入全球前5",
+      "lang": "ko",
+      "summary": "据韩国《金融新闻》转发的News1报道，OpenAI 30日为纪念ChatGPT上线四周年公布自身分析：韩国ChatGPT周活跃用户较去年增长逾40%，个人AI智能体“Dots”周活跃用户数全球第三，Pro订阅数全球前五；约三成受分析的韩国用户曾用其分析文件，约三分之一用于翻译，语音对话总时长较去年翻倍以上。",
+      "source": "News1（经《金融新闻》）；OpenAI",
+      "url": "https://www.fnnews.com/news/202611301623475665",
+      "published": "2026-11-30 15:23 UTC+8（页面标注16:23 KST）",
+      "published_iso": "2026-11-30T15:23:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "rdr2-gta-steam-ccu-records",
+      "category": "游戏",
+      "focus": null,
+      "headline_original": "『RDR2』『グランド・セフト・オートIV』などが今になってSteam同接記録を更新。PC版『GTA6』への期待が過去作にも波及？",
+      "headline_original_verified": true,
+      "headline": "《GTA6》尚无PC版，《荒野大镖客2》Steam同时在线刷新纪录达105,033人，《GTA4》《GTA3》等旧作也创新高",
+      "lang": "ja",
+      "summary": "Inside报道，据SteamDB，《荒野大镖客：救赎2》11月29日多次刷新最高同时在线纪录，峰值105,033人，正值75%折扣促销；《GTA6》19日发售以来，《GTA IV 完整版》《GTA III 终极版》等系列旧作也刷新最高同时在线，媒体推测与《GTA6》尚未公布PC版有关。",
+      "source": "Inside（inside-games.jp），数据来自SteamDB",
+      "url": "https://www.inside-games.jp/article/2026/11/30/191807.html",
+      "published": "2026-11-30 15:20 UTC+8（页面标注16:20 JST）",
+      "published_iso": "2026-11-30T15:20:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "world-liberty-wlfi-usd1-pool-drained",
+      "category": "其他",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "Trump family-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
+      "headline": "特朗普家族支持的World Liberty代币WLFI周末暴跌逾50%，稳定币USD1一度脱锚至0.94美元；1.05亿美元借贷池几乎被提空",
+      "summary": "CNBC报道，World Liberty Financial治理代币WLFI周末暴跌超50%，其USD1稳定币一度跌至94美分后回升至约99.8美分。据区块链分析公司Bitquery，到周日Dolomite平台约1.05亿美元存款的USD1借贷池可提取余额已不足10美元，因资金几乎全部被借出。World Liberty称出售的是以太币而非WLFI来偿债，币安表示对交易活动的审查“无更多补充”。",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/11/30/world-liberty-crypto-pool-lender-withdrawal-crunch.html",
+      "published": "2026-11-30 15:18 UTC+8（页面标注2:18 AM EST，21时前后仍在更新）",
+      "published_iso": "2026-11-30T15:18:00+08:00"
+    },
+    {
+      "id": "turkey-blocks-1281-steam-pages",
+      "category": "游戏",
+      "focus": null,
+      "headline_original": "Turkish courts block access to 1,281 Steam game pages, report finds",
+      "headline_original_verified": true,
+      "headline": "土耳其法院已下令屏蔽或删除1281个Steam游戏页面，一个月内增加67%",
+      "lang": "en",
+      "summary": "Türkiye Today报道，土耳其言论自由协会（İFÖD）旗下EngelliWeb项目周日称，土耳其治安刑事法官已对Steam平台上1281个游戏页面发出访问屏蔽或内容删除令，随着新增裁定，受影响页面数量较一个月前增加67%。",
+      "source": "Türkiye Today（援引土耳其言论自由协会EngelliWeb报告）",
+      "url": "https://www.turkiyetoday.com/nation/turkish-courts-block-access-to-1281-steam-game-pages-report-finds-3233506",
+      "published": "2026-11-30 15:17 UTC+8（页面标注10:17 TRT）",
+      "published_iso": "2026-11-30T15:17:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "hange-chocotto-land-early-shutdown-breach",
+      "category": "游戏",
+      "focus": null,
+      "headline_original": "ハンゲ『チョコットランド』不正アクセスを受けて予定より前倒しでサービス終了。長期メンテに入ったまま再開を断念、20周年を迎えられず",
+      "headline_original_verified": true,
+      "headline": "日本Hange遭非法入侵后，老牌MMORPG《Chocotto Land》放弃恢复、提前终止服务，《ななぱち》等共5款游戏受影响",
+      "lang": "ja",
+      "summary": "Fami通报道，Hange官方30日宣布，原定2027年3月29日结束运营的《Chocotto Land》及其手机版，因11月3日平台遭非法入侵后长期维护、更换系统基盤与加强安全在现有环境下难以实现，决定不再恢复、提前结束服务；《ななぱち》《パチンコDX》《パチスロDX》同样处理。此前调查确认有哈希密码、邮箱、住址、电话等个人信息泄露。",
+      "source": "Fami通；Hange官方X",
+      "url": "https://www.famitsu.com/article/202611/95591",
+      "published": "2026-11-30 14:56 UTC+8（Fami通标注15:56 JST更新）",
+      "published_iso": "2026-11-30T14:56:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "stepfun-hungerg-step5-early",
+      "category": "理工科",
+      "focus": null,
+      "headline_original": "匿名模型 HungerG 现身 Qoder，实为阶跃星辰 Step5 早期版本",
+      "headline_original_verified": true,
+      "headline": "登顶编程平台用量的匿名模型HungerG揭晓：为阶跃星辰Step 5早期版本，官方发预热视频称Step 5即将到来",
+      "lang": "zh-Hans",
+      "summary": "IT之家报道，匿名模型HungerG近日现身阿里Qoder平台，Qoder30日表示该模型来自阶跃星辰，是Step 5的早期版本，限时免费体验于当晚24时结束；阶跃星辰同日在海外社交媒体发布指向HungerG的预热视频，宣称Step 5即将到来。",
+      "source": "IT之家；Qoder；阶跃星辰官方",
+      "url": "https://www.ithome.com/1/034/425.htm",
+      "published": "2026-11-30 14:46 UTC+8（IT之家RSS时间）",
+      "published_iso": "2026-11-30T14:46:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "hyper-game-final-tokyo-dome-ppv-refund",
+      "category": "游戏",
+      "focus": null,
+      "headline_original": "機材トラブルがあった「配信者ハイパーゲーム大会 FINAL」、有料配信チケットを返金へーDay1・Day2のマルチアングル視点は後日YouTubeで公開",
+      "headline_original_verified": true,
+      "headline": "东京巨蛋“主播Hyper游戏大会FINAL”首日电源故障致部分比赛取消，官方宣布退还付费直播票款",
+      "lang": "ja",
+      "summary": "Inside报道，11月28-29日在东京巨蛋举办、由主播加藤纯一担任主席的“配信者ハイパーゲーム大会 FINAL”首日发生设备故障，《绝地求生》第二局等项目被取消、付费直播部分内容无法观看。官方30日宣布向多视角观赛票及合购票购买者退还5830日元（网页）或6600日元（App），相关票种停售，两日多视角影像日后在YouTube公开。",
+      "source": "Inside；大会官方X",
+      "url": "https://www.inside-games.jp/article/2026/11/30/191802.html",
+      "published": "2026-11-30 14:45 UTC+8（Inside标注15:45 JST）",
+      "published_iso": "2026-11-30T14:45:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "chile-french-runners-atacama-giant",
+      "category": "其他",
+      "focus": null,
+      "headline_original": "Chile arrests 14 French athletes for allegedly desecrating archaeological site",
+      "headline_original_verified": true,
+      "headline": "14名法国跑者涉嫌闯入保护区、在“阿塔卡马巨人”地画处拍宣传片，遭智利警方逮捕",
+      "lang": "en",
+      "summary": "BBC报道，与巴黎运动品牌Shinzo相关的跑团被指在超长距离接力赛期间进入阿塔卡马沙漠保护区，挥舞品牌旗帜拍摄；智利文化部长称这是“不可接受的”，国家古迹委员会已提起诉讼。品牌致歉称误解了进入限制，但否认踩踏或破坏地画。这一119米长的人形地画距今约600至1000年。",
+      "source": "BBC News；另见《卫报》、Euronews",
+      "url": "https://www.bbc.com/news/articles/cwe9kdjzex99o",
+      "published": "2026-11-30 14:29 UTC+8",
+      "published_iso": "2026-11-30T14:29:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "day",
+      "breaking": false,
+      "focus": "OpenAI",
+      "id": "openai-agent-builder-evals-prompts-shutdown",
+      "category": "理工科",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "OpenAI is deprecating Agent Builder. The product is scheduled to shut down on November 30, 2026. ChatKit remains available.",
+      "headline": "OpenAI官方弃用页：Agent Builder、Evals评测与/v1/prompts列于11月30日停用；文档仍称过渡期内可继续使用",
+      "summary": "OpenAI官方API弃用页将可视化智能体搭建工具Agent Builder、可复用提示接口/v1/prompts的停用日期列为2026年11月30日，状态仍为Deprecated；Evals仪表盘/API/评分器同日列为Read-only，建议迁移至开源工具Promptfoo。官方建议Agent Builder用户改用Agents SDK或ChatGPT Workspace Agents，并写明ChatKit继续提供。开发者指南在12月1日凌晨查阅时仍表述为“计划于11月30日关闭”，同时称现有用户可在过渡窗口内继续使用。本版不以非官方博客断言该产品已完全下线。",
+      "source": "OpenAI官方API文档（Deprecations页面）；另见Agent Builder指南",
+      "url": "https://platform.openai.com/docs/deprecations",
+      "published": "2026-11-30（官方所列停用日期；12月1日凌晨查阅时状态仍为Deprecated）",
+      "published_iso": "2026-11-30T13:00:00+08:00"
+    },
+    {
+      "id": "altman-aws-reinvent-ceo-keynote",
+      "category": "理工科",
+      "focus": "OpenAI",
+      "headline_original": "CEO Keynote: AWS CEO Matt Garman shares new launches and the innovations powering the agentic era",
+      "headline_original_verified": true,
+      "headline": "AWS官网：OpenAI首席执行官奥尔特曼将登台AWS re:Invent 2026 CEO主题演讲（北京时间12月2日凌晨）",
+      "lang": "en",
+      "summary": "AWS官方议程页显示，re:Invent 2026于美西时间11月30日在拉斯维加斯开幕，AWS首席执行官马特·加曼的CEO主题演讲定于美西时间12月1日8:30–10:45（北京时间12月2日0:30–2:45），同台嘉宾包括OpenAI联合创始人兼首席执行官山姆·奥尔特曼、AWS定制芯片负责人Peter DeSantis、安联与DoorDash高管。AWS未透露奥尔特曼将发布的具体内容；OpenAI是AWS Trainium芯片的大客户之一。",
+      "source": "AWS官网；TrendForce",
+      "url": "https://aws.amazon.com/events/reinvent/sessions/keynotes/",
+      "published": "2026-11-30 UTC+8（AWS官网议程页，TrendForce30日报道官网已确认）",
+      "published_iso": "2026-11-30T12:00:00+08:00",
+      "time_precision": "approx",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "chatgpt-android-calls-texts-code-strings",
+      "category": "理工科",
+      "focus": "OpenAI",
+      "headline_original": "ChatGPT may soon make calls, send texts, and access contacts on Android",
+      "headline_original_verified": true,
+      "headline": "【媒体报道·未官宣】ChatGPT安卓版代码现新权限线索：或可打电话、收发短信、读取联系人并控制媒体播放",
+      "lang": "en",
+      "summary": "《商业标准报》援引ANI及GSMArena报道，ChatGPT安卓应用1.2026.328版本中发现代码字符串，显示OpenAI可能在开发查找联系人、读取通话记录、拨打电话、收发短信、控制媒体播放及读取屏幕内容等功能，并出现让Dots智能体锁屏运行或设为默认助手的配置项。OpenAI未官宣，报道称暂无上线时间表、最终是否推出也不确定。",
+      "source": "《商业标准报》（援引ANI、GSMArena）",
+      "url": "https://www.business-standard.com/technology/tech-news/chatgpt-may-soon-make-calls-send-texts-and-access-contacts-on-android-126113000019_1.html",
+      "published": "2026-11-30 11:13 UTC+8（页面标注08:43 IST）",
+      "published_iso": "2026-11-30T11:13:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "lck-stove-league-wrap-dailyesports",
+      "category": "游戏",
+      "focus": "英雄联盟",
+      "headline_original": "'제오페케' 재결합부터 '데프트' 복귀까지… LCK 스토브리그 정리",
+      "headline_original_verified": true,
+      "headline": "LCK转会期盘点：Zeus回归T1重组“Zeus-Oner-Faker”、韩华生命集齐Kiin与Canyon、Deft退伍加盟NS",
+      "lang": "ko",
+      "summary": "《每日电竞》盘点2027赛季LCK转会：Zeus以至2029年的3年合同回归T1；韩华生命签下Kiin、Canyon和Career，与Zeka、Gumayusi组成新阵；DK续约ShowMaker、Smash与cvMax后签下Doran、Kanavi、Delight；Gen.G以Chovy、Ruler为核心补入Siwoo、Sharvel、Cloud；Deft退伍加盟NS，与Kingen、Pyosik重聚2022年世界冠军三人组；KT签入Raptor、Taeyoon、Kellin，BRO五名主力全员续约。",
+      "source": "每日电竞（데일리e스포츠）",
+      "url": "https://www.dailyesports.com/view.php?ud=20261130100916759774bcc1e038_27",
+      "published": "2026-11-30 09:28 UTC+8（页面标注10:28 KST）",
+      "published_iso": "2026-11-30T09:28:00+08:00",
+      "time_precision": "minute",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "id": "chatgpt-fourth-anniversary-etnews",
+      "category": "理工科",
+      "focus": "OpenAI",
+      "headline_original": "Four Years After ChatGPT: Faster AI Cycles, Action-Taking Models",
+      "headline_original_verified": true,
+      "headline": "ChatGPT发布四周年：韩国《电子新闻》盘点，AI从问答走向可自主执行任务的智能体，OpenAI已迭代至GPT-6.2",
+      "lang": "en",
+      "summary": "韩国《电子新闻》30日刊文指出，2022年11月30日ChatGPT问世四年后，AI已从生成式问答进化为可自主决策、执行任务的“智能体AI”；OpenAI今年将产品线升级至GPT-6.2，从GPT-5到GPT-6代约用13个月（GPT-4到GPT-5约29个月），各大厂商新模型发布节奏缩短至约两个月一次。文章提到OpenAI此前称GPT-6.2 Astra是其首个在AI自我改进能力评估中达到“高”评级的公开模型，并称AI驱动的网络攻击日益自动化，安全与可控性仍是紧迫课题。",
+      "source": "《电子新闻》（Electronic Times，韩国）",
+      "url": "https://en.etnews.com/20261130200004",
+      "published": "2026-11-30 UTC+8（页面标注Nov 30, 2026）",
+      "published_iso": "2026-11-30T08:00:00+08:00",
+      "time_precision": "day",
+      "heat": 3,
+      "breaking": false
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "focus": null,
+      "id": "runescape-jagex-breach",
+      "category": "游戏",
+      "lang": "en",
+      "heat": 3,
+      "headline_original": "RuneScape breached, dev says change your password ASAP",
+      "headline": "《RuneScape》开发商Jagex确认数据泄露：数百万玩家邮箱外泄，哈希密码与验证器数据或也被获取，官方呼吁立即改密码",
+      "summary": "The Verge报道，Jagex周六发现系统遭未授权访问后将《RuneScape》和《Old School RuneScape》下线，随后确认数百万玩家邮箱地址泄露，哈希密码和验证器信息可能也被获取，称游戏数据和支付信息未受影响。服务已恢复；验证器应用暂被停用，改为邮箱验证登录，官方承诺本周晚些时候公布停机补偿。",
+      "source": "The Verge；另见Eurogamer、BleepingComputer",
+      "url": "https://www.theverge.com/tech/1045947/runescape-breach",
+      "published": "2026-11-30 04:02 UTC+8（页面标注29日20:02 UTC）",
+      "published_iso": "2026-11-30T04:02:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "cern-ccicc-mou-renewed",
+      "category": "理工科",
+      "lang": "zh-Hans",
+      "heat": 2,
+      "headline_original": "欧洲核子研究中心与中国合作机构签约 双方机制性对话重新启动",
+      "headline": "欧洲核子研究中心（CERN）与中国合作机构联盟续签合作备忘录，双方机制性对话重新启动",
+      "summary": "中新网报道，CERN代表团近日到访中国科学院高能物理研究所，与由25家中国高校和科研院所组成的CCICC续签合作备忘录。CERN方面介绍，高亮度大型强子对撞机（HL-LHC）计划2030年投入运行，中国团队在探测器、加速器部件和计算方面作出关键贡献。",
+      "source": "中国新闻网",
+      "url": "https://www.chinanews.com.cn/gn/2026/11-30/10740275.shtml",
+      "published": "2026-11-30 21:12 UTC+8",
+      "published_iso": "2026-11-30T21:12:00+08:00"
+    },
+    {
+      "focus": null,
+      "headline_original_verified": true,
+      "time_precision": "minute",
+      "breaking": false,
+      "id": "bioware-blog-archive-fans",
+      "category": "游戏",
+      "lang": "en",
+      "heat": 2,
+      "headline_original": "BioWare Blog Saved By Mass Effect Fans Following EA Shutdown",
+      "headline": "EA撤下BioWare官网后，#SaveMassEffect粉丝建立存档，恢复2008年以来的工作室博客",
+      "summary": "IGN报道，EA于11月26日撤下整个BioWare网站，页面均跳转至工作室已关闭的声明；粉丝运动#SaveMassEffect通过“Vigil’s Archive”保存了从2008年至今的数百篇博文。EA仍在更新BioWare周边商店，引发粉丝批评；相关请愿已获超33.7万人签名。",
+      "source": "IGN",
+      "url": "https://www.ign.com/articles/bioware-blog-shut-down-fans-save",
+      "published": "2026-11-30 21:01 UTC+8（页面datePublished 13:01 UTC）",
+      "published_iso": "2026-11-30T21:01:00+08:00"
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "day",
+      "breaking": false,
+      "focus": null,
+      "id": "nv-center-tunneling-prl",
+      "category": "理工科",
+      "lang": "en",
+      "heat": 2,
+      "headline_original": "How Electrons Find Their Way to Diamond's Quantum Defects",
+      "headline": "《物理评论快报》研究：金刚石NV色心靠量子隧穿从邻近氮原子“借回”电子，解释其恢复时间从纳秒到数小时不等",
+      "summary": "美国布鲁克海文国家实验室转发加州大学圣巴巴拉分校新闻稿称，德、立陶宛、美研究团队发现，失去电子的NV色心并非靠热激发，而是由邻近氮原子通过量子隧穿直接补充电子，能量由晶格振动吸收；氮原子距离约2纳米内时恢复仅需数纳秒，超过5纳米则需数小时。成果有助于提升量子计算与传感器件的稳定性。",
+      "source": "美国布鲁克海文国家实验室（BNL）新闻室；论文发表于《物理评论快报》",
+      "url": "https://www.bnl.gov/newsroom/news.php?a=223303",
+      "published": "2026-11-30（美国当地日期，页面仅标日期）",
+      "published_iso": "2026-11-30T13:00:00+08:00"
+    },
+    {
+      "headline_original_verified": true,
+      "time_precision": "day",
+      "breaking": false,
+      "focus": null,
+      "id": "cochlea-low-frequency-place-code",
+      "category": "理工科",
+      "lang": "en",
+      "heat": 2,
+      "headline_original": "Scientists challenge a Nobel Prize-winning theory of how we hear",
+      "headline": "《科学进展》研究：低频声音会让耳蜗多个相距甚远的部位几乎同步振动，挑战诺奖“位置编码”听觉理论，或助改进人工耳蜗",
+      "summary": "据ScienceDaily转载的俄勒冈健康与科学大学新闻稿，该校与瑞典林雪平大学等团队用光学相干断层成像（OCT）测量豚鼠耳蜗，发现低频声音引起的振动并不局限于某一位置，而是在多个区域同步出现。研究者称这并未推翻1961年诺奖得主贝凯希的发现，但表明低频声音的辨别机制比空间“音阶图”更复杂。",
+      "source": "ScienceDaily（俄勒冈健康与科学大学OHSU新闻稿）；论文发表于《科学进展》",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261130004227.htm",
+      "published": "2026-11-30（页面仅标日期）",
+      "published_iso": "2026-11-30T13:00:00+08:00"
+    },
+    {
+      "id": "kespa-university-league-shingu-lol-3peat",
+      "category": "游戏",
+      "focus": "英雄联盟",
+      "headline_original": "신구대, e스포츠 대학리그 첫 3연패⋯오산대는 발로란트 초대 우승",
+      "headline_original_verified": true,
+      "headline": "韩国电竞大学联赛总决赛：新丘大学在英雄联盟精英联赛2:0胜蔚山大学，成为首支三连冠队伍",
+      "lang": "ko",
+      "summary": "据韩国电子竞技协会（KeSPA），28-29日在釜山电竞场举行的“2026电竞大学联赛”全国决赛中，新丘大学在英雄联盟精英联赛决赛2:0击败蔚山大学，实现联赛史上首次三连冠；英雄联盟校园联赛由全北大学夺冠，首届无畏契约项目冠军为乌山大学。全国正赛参赛选手由去年160人增至348人。",
+      "source": "今日（이투데이）；韩国电子竞技协会",
+      "url": "https://www.etoday.co.kr/news/view/2654607",
+      "published": "2026-11-30 09:51 UTC+8（页面标注10:51 KST）",
+      "published_iso": "2026-11-30T09:51:00+08:00",
+      "time_precision": "minute",
+      "heat": 2,
+      "breaking": false
+    },
+    {
+      "id": "lck-2026-photo-exhibition-awards",
+      "category": "游戏",
+      "focus": "英雄联盟",
+      "headline_original": "2026 LCK 한 해를 사진으로⋯롤파크서 내일(1일) 무료 사진전 개막",
+      "headline_original_verified": true,
+      "headline": "拳头游戏办2026 LCK摄影展“Leave Your Mark”：12月1日起在首尔LoL Park免费开放，LCK年度颁奖12月16日举行",
+      "lang": "ko",
+      "summary": "《今日》（이투데이）报道，第五届LCK摄影展按时间回顾2026赛季，包括韩华生命首夺MSI冠军、Gen.G蝉联LCK冠军并获全球总决赛亚军等，展期至12月25日（12日闭馆）；12月16日同地举行“2026 LCK颁奖典礼”。",
+      "source": "今日（이투데이）；图片由拳头游戏提供",
+      "url": "https://www.etoday.co.kr/news/view/2654556",
+      "published": "2026-11-30 09:03 UTC+8（页面标注10:03 KST）",
+      "published_iso": "2026-11-30T09:03:00+08:00",
+      "time_precision": "minute",
+      "heat": 2,
+      "breaking": false
+    }
+  ],
+  "edition_label": "2026-12-01 04:00 版",
+  "edition_no_label": "第5期",
+  "edition_slug": "20261201-04",
+  "edition_no": 5
+}
+  </script>
+  <script>
+    (function () {
+      var STORAGE_THEME = "zhengdian-dianxun-theme";
+      var STORAGE_WATCH = "zhengdian-dianxun-watch";
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+
+      function systemTheme() {
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.textContent = theme === "dark" ? "切换浅色模式" : "切换深色模式";
+      }
+      var saved = localStorage.getItem(STORAGE_THEME);
+      applyTheme(saved === "dark" || saved === "light" ? saved : systemTheme());
+      toggle.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem(STORAGE_THEME, next);
+        applyTheme(next);
+      });
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+          if (!localStorage.getItem(STORAGE_THEME)) applyTheme(e.matches ? "dark" : "light");
+        });
+      }
+
+      var raw = document.getElementById("news-data").textContent;
+      var data = JSON.parse(raw);
+      var stories = data.stories || [];
+      var refreshSeconds = Number(data.refresh_seconds || 600);
+      document.getElementById("updated-label").textContent = data.updated || "";
+      document.getElementById("edition-label").textContent = data.edition_label || "";
+      document.getElementById("edition-no").textContent = data.edition_no_label || "";
+
+      var deadline = Date.now() + refreshSeconds * 1000;
+      var countEl = document.getElementById("countdown");
+      function tick() {
+        var left = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+        var m = String(Math.floor(left / 60)).padStart(2, "0");
+        var s = String(left % 60).padStart(2, "0");
+        countEl.textContent = m + ":" + s;
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      function loadWatch() {
+        try {
+          var arr = JSON.parse(localStorage.getItem(STORAGE_WATCH) || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+      function saveWatch(ids) {
+        localStorage.setItem(STORAGE_WATCH, JSON.stringify(ids));
+      }
+      var watched = loadWatch();
+
+      var categories = ["我的关注", "全部", "理工科", "社会政治", "游戏", "其他"];
+      var currentCat = "全部";
+      var currentSort = "heat";
+      var tabs = document.getElementById("tabs");
+      var wire = document.getElementById("wire");
+
+      function isChinese(text) {
+        var s = String(text || "");
+        var cjk = (s.match(/[\u4e00-\u9fff]/g) || []).length;
+        var letters = (s.match(/[A-Za-z\u4e00-\u9fff]/g) || []).length;
+        return letters > 0 && (cjk / letters) >= 0.45;
+      }
+      function originalOf(s) {
+        return (s.headline_original && String(s.headline_original).trim()) || s.headline || "";
+      }
+      function showZhLine(s) {
+        var orig = originalOf(s);
+        var zh = s.headline || "";
+        if (!zh) return false;
+        if (orig.replace(/\s+/g, "") === zh.replace(/\s+/g, "")) return false;
+        if (isChinese(orig)) return false;
+        var lang = String(s.lang || "").toLowerCase();
+        if (lang.indexOf("zh") === 0) return false;
+        return true;
+      }
+      function countCat(cat) {
+        if (cat === "全部") return stories.length;
+        if (cat === "我的关注") return stories.filter(function (s) { return !!s.focus || watched.indexOf(s.id) >= 0; }).length;
+        return stories.filter(function (s) { return s.category === cat; }).length;
+      }
+      function sortKey(story) {
+        var iso = story.published_iso || story.published || "";
+        var t;
+        if (story.time_precision === "date") {
+          t = Date.parse(String(iso).slice(0, 10) + "T23:59:59+08:00");
+        } else {
+          t = Date.parse(iso);
+        }
+        if (isNaN(t)) t = 0;
+        if (currentSort === "time") return -t;
+        return (-Number(story.heat || 0) * 1e15) - t;
+      }
+      function escapeHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function heatMarks(n) {
+        n = Number(n || 0);
+        var s = "";
+        for (var i = 1; i <= 5; i++) s += i <= n ? "●" : "○";
+        return s + " " + n;
+      }
+      function shortTime(story) {
+        var iso = story.published_iso || "";
+        var d = Date.parse(iso);
+        if (!isNaN(d)) {
+          var dt = new Date(d);
+          var pad = function (x) { return String(x).padStart(2, "0"); };
+          // format in UTC+8
+          var utc = d + (dt.getTimezoneOffset() * 60000);
+          var cst = new Date(utc + 8 * 3600000);
+          if (story.time_precision === "date") {
+            return pad(cst.getMonth() + 1) + "/" + pad(cst.getDate());
+          }
+          return pad(cst.getMonth() + 1) + "/" + pad(cst.getDate()) + " " + pad(cst.getHours()) + ":" + pad(cst.getMinutes());
+        }
+        return story.published || "";
+      }
+      function visibleStories() {
+        var list = stories.filter(function (s) {
+          if (currentCat === "全部") return true;
+          if (currentCat === "我的关注") return !!s.focus || watched.indexOf(s.id) >= 0;
+          return s.category === currentCat;
+        }).slice();
+        list.sort(function (a, b) {
+          var d = sortKey(a) - sortKey(b);
+          if (d) return d;
+          return String(b.published_iso || "").localeCompare(String(a.published_iso || ""));
+        });
+        return list;
+      }
+      function renderTabs() {
+        tabs.innerHTML = categories.map(function (cat) {
+          return '<button class="tab" type="button" role="tab" data-cat="' + cat +
+            '" aria-selected="' + (cat === currentCat) + '">' + cat +
+            '<span class="n">' + countCat(cat) + "</span></button>";
+        }).join("");
+      }
+      function renderFlash() {
+        var box = document.getElementById("flash");
+        var list = document.getElementById("flash-list");
+        var items = stories.filter(function (s) { return s.breaking; }).slice()
+          .sort(function (a, b) { return sortKey(a) - sortKey(b); });
+        if (!items.length) { box.hidden = true; return; }
+        box.hidden = false;
+        list.innerHTML = items.map(function (s) {
+          var orig = originalOf(s);
+          var zh = showZhLine(s) ? '<div class="zh">' + escapeHtml(s.headline) + "</div>" : "";
+          return "<li><a href=\"" + escapeHtml(s.url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" +
+            "<div class=\"oh\">" + escapeHtml(orig) + "</div>" + zh +
+            "<div class=\"bm\">" + escapeHtml(s.source || "") + " · " + escapeHtml(s.published || "") +
+            "</div></a></li>";
+        }).join("");
+      }
+      function renderWire() {
+        var list = visibleStories();
+        if (!list.length) {
+          wire.innerHTML = currentCat === "我的关注"
+            ? '<p class="empty-hint">尚未关注任何电讯。点击条目右侧星标，将其加入本机关注列表。</p>'
+            : "";
+          return;
+        }
+        wire.innerHTML = list.map(function (s) {
+          var orig = originalOf(s);
+          var zh = showZhLine(s) ? '<p class="zh">' + escapeHtml(s.headline) + "</p>" : "";
+          var on = watched.indexOf(s.id) >= 0;
+          return '<article class="dispatch" data-id="' + escapeHtml(s.id) + '">' +
+            '<div class="stamp">' + escapeHtml(shortTime(s)) + "</div>" +
+            '<div class="body">' +
+            '<div class="row-meta"><span class="cat">' + escapeHtml(s.category || "") +
+            '</span>' + (s.breaking ? '<span class="flag-breaking">突发</span>' : '') +
+            '<span class="heat" title="热度">' + heatMarks(s.heat) + "</span></div>" +
+            '<h2 class="oh"><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(orig) + "</a></h2>" + zh +
+            '<p class="sum">' + escapeHtml(s.summary || "") + "</p>" +
+            '<p class="src">' + escapeHtml(s.source || "") + " · " + escapeHtml(s.published || "") + "</p>" +
+            "</div>" +
+            '<button class="watch-btn" type="button" aria-pressed="' + on + '" aria-label="关注" title="关注">' +
+            (on ? "★" : "☆") + "</button></article>";
+        }).join("");
+      }
+      tabs.addEventListener("click", function (e) {
+        var btn = e.target.closest(".tab");
+        if (!btn) return;
+        currentCat = btn.getAttribute("data-cat");
+        renderTabs();
+        renderWire();
+      });
+      document.querySelector(".sorts").addEventListener("click", function (e) {
+        var btn = e.target.closest(".sort");
+        if (!btn) return;
+        currentSort = btn.getAttribute("data-sort");
+        document.querySelectorAll(".sort").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        renderFlash();
+        renderWire();
+      });
+      wire.addEventListener("click", function (e) {
+        var btn = e.target.closest(".watch-btn");
+        if (!btn) return;
+        var art = btn.closest(".dispatch");
+        if (!art) return;
+        var id = art.getAttribute("data-id");
+        var i = watched.indexOf(id);
+        if (i >= 0) watched.splice(i, 1);
+        else watched.push(id);
+        saveWatch(watched);
+        renderTabs();
+        renderWire();
+      });
+      renderTabs();
+      renderFlash();
+      renderWire();
+    })();
+  </script>
+</body>
+</html>
